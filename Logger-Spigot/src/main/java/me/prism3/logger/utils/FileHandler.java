@@ -61,7 +61,6 @@ public class FileHandler {
 
     // Extras Side Part
     private static File afkFolder;
-    private static File wrongPasswordFolder;
     private static File vaultFolder;
     private static File liteBansFolder;
     private static File advancedBanFolder;
@@ -111,7 +110,6 @@ public class FileHandler {
 
     // Extras Side
     private static File afkFile;
-    private static File wrongPasswordFile;
     private static File vaultFile;
     private static File liteBansFile;
     private static File advancedBanFile;
@@ -247,9 +245,6 @@ public class FileHandler {
         afkFolder = new File(logsFolder, "AFK");
         afkFile = new File(afkFolder, filenameDateFormat.format(date) + ".log");
 
-        wrongPasswordFolder = new File(logsFolder, "Wrong Password");
-        wrongPasswordFile = new File(wrongPasswordFolder, filenameDateFormat.format(date) + ".log");
-
         vaultFolder = new File(logsFolder, "Player Balance");
         vaultFile = new File(vaultFolder, filenameDateFormat.format(date) + ".log");
 
@@ -344,8 +339,6 @@ public class FileHandler {
             // Extras Side Part
             if (EssentialsUtil.getEssentialsAPI() != null) afkFolder.mkdir();
 
-            if (AuthMeUtil.getAuthMeAPI() != null) wrongPasswordFolder.mkdir();
-
             if (VaultUtil.getVaultAPI()) vaultFolder.mkdir();
 
             if (LiteBansUtil.getLiteBansAPI() != null) liteBansFolder.mkdir();
@@ -432,8 +425,6 @@ public class FileHandler {
 
             // Extras Side
             if (EssentialsUtil.getEssentialsAPI() != null) afkFile.createNewFile();
-
-            if (AuthMeUtil.getAuthMeAPI() != null) wrongPasswordFile.createNewFile();
 
             if (VaultUtil.getVaultAPI()) vaultFile.createNewFile();
 
@@ -522,8 +513,6 @@ public class FileHandler {
 
     // Extras Side Part
     public static File getAfkFile() { return afkFile; }
-
-    public static File getWrongPasswordFile() { return wrongPasswordFile; }
 
     public static File getVaultFile() { return vaultFile; }
 
@@ -815,14 +804,6 @@ public class FileHandler {
             for (File afk : Objects.requireNonNull(afkFolder.listFiles())) {
 
                 deleteFile(afk);
-
-            }
-        }
-
-        if (AuthMeUtil.getAuthMeAPI() != null) {
-            for (File password : Objects.requireNonNull(wrongPasswordFolder.listFiles())) {
-
-                deleteFile(password);
 
             }
         }

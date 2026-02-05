@@ -1,4 +1,4 @@
-# Messages for Logger Plugin [ Bukkit Version ]
+﻿# Messages for Logger Plugin [ Bukkit Version ]
 # Need Support? Join the Discord Server: https://discord.gg/MfR5mcpVfX
 # Config: 1.8.0.15
 # Plugin Messages
@@ -74,8 +74,6 @@ Files:
   Extras:
     AFK-Staff: "[%time%] [%world%] Staff <%player%> er gået AFK ved X= %x%, Y= %y%, Z= %z%"
     AFK: "[%time%] [%world%] Spilleren <%player%> er gået AFK ved X= %x%, Y= %y%, Z= %z%"
-    Wrong-Password-Staff: "[%time%] [%world%] Staff <%player%> har indtastet en forkert adgangskode"
-    Wrong-Password: "[%time%] [%world%] Spilleren <%player%> har indtastet en forkert adgangskode"
     Vault-Staff: "[%time%] Saldoen for spilleren <%player%> er ændret fra %oldbal% til %newbal%"
     Vault: "[%time%] Saldoen for staff <%player%> er ændret fra %oldbal% til %newbal%"
     LiteBans: "[%time%] En %type% er sket på %executed_on% af %executor% med årsag '%reason%' der vil udløbe om %expiration%, %silent%"
@@ -154,8 +152,6 @@ Discord:
   Extras:
     AFK-Staff: "**[%time%]** **[%world%]*X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
     AFK: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
-    Wrong-Password-Staff: "**[%time%]** **[%world%]** har indtastet en forkert adgangskode"
-    Wrong-Password: "**[%time%]** **[%world%]** har indtastet en forkert adgangskode"
     Vault-Staff: "**[%time%]** Saldoen er ændret fra **%oldbal%** til **%newbal%**"
     Vault: "**[%time%]** Saldoen er ændret fra **%oldbal%** til **%newbal%**"
     LiteBans: "**[%time%]** En **%type%** er sket på **%executed_on%** af **%executor%** årsag til '**%reason%**' som udløber den **%expiration%**, **%silent%**"

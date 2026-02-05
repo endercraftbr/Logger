@@ -1,4 +1,4 @@
-# Messages for Logger Plugin [ Bukkit Version ]
+﻿# Messages for Logger Plugin [ Bukkit Version ]
 # Need Support? Join the Discord Server: https://discord.gg/MfR5mcpVfX
 # Config: 1.8.0.15
 # Plugin Messages
@@ -72,8 +72,6 @@ Files:
   Extras:
     AFK-Staff: "[%time%] [%world%] Le Staff <%player%> est allé AFK à X= %x%, Y= %y%, Z= %z%"
     AFK: "[%time%] [%world%] Le Joueur <%player%> est allé AFK à X= %x%, Y= %y%, Z= %z%"
-    Wrong-Password-Staff: "[%time%] [%world%] Le Bâton <%player%> a entré un Mot de Passe Incorrect"
-    Wrong-Password: "[%time%] [%world%] Le Joueur <%player%> a entré un Mot de Passe Incorrect"
     Vault-Staff: "[%time%] La balance du Joueur <%player%> a changé de %oldbal% à %newbal%"
     Vault: "[%time%] Le balance de Staff <%player%> a changé de %oldbal% à %newbal%"
     LiteBans: "[%time%] Un %type% s'est produit sur %executed_on% par %executor% pour '%reason%' qui expirera le %expiration%, %silent%"
@@ -150,8 +148,6 @@ Discord:
   Extras:
     AFK-Staff: "**[%time%]** **[%world%]*X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
     AFK: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
-    Wrong-Password-Staff: "**[%time%]** **[%world%]** ** a entré un mot de passe erroné"
-    Wrong-Password: "**[%time%]** **[%world%]** ** a entré un mot de passe erroné"
     Vault-Staff: "**[%time%]** La balance a changé de **%oldbal%** à **%newbal% ** **"
     Vault: "**[%time%]** La balance a changé de **%oldbal%** à **%newbal% ** **"
     LiteBans: "**[%time%] Un %type% s'est produit sur %executed_on% par %executor% pour '%reason%' qui expirera le %expiration%, %silent%**"

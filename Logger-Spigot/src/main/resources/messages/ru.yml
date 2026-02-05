@@ -1,4 +1,4 @@
-# Messages for Logger Plugin [ Bukkit Version ]
+﻿# Messages for Logger Plugin [ Bukkit Version ]
 # Need Support? Join the Discord Server: https://discord.gg/MfR5mcpVfX
 # Config: 1.8.0.15
 # Plugin Messages
@@ -74,8 +74,6 @@ Files:
   Extras:
     AFK-Staff: "[%time%] [%world%] Администратор <%player%> ушел в АФК на координатах X= %x%, Y= %y%, Z= %z%"
     AFK: "[%time%] [%world%] Игрок <%player%> ушел в АФК на координатах X= %x%, Y= %y%, Z= %z%"
-    Wrong-Password-Staff: "[%time%] [%world%] Администратор <%player%> ввел неверный пароль"
-    Wrong-Password: "[%time%] [%world%] Игрок <%player%> ввел неверный пароль"
     Vault-Staff: "[%time%] Баланс игрока <%player%> изменён с %oldbal% на %newbal%"
     Vault: "[%time%] Баланс администратора <%player%> изменён с %oldbal% на %newbal%"
     LiteBans: "[%time%] %type% был выдан игроку %executed_on% администратором %executor% по причине '%reason%' истекает через %expiration%, %silent%"
@@ -154,8 +152,6 @@ Discord:
   Extras:
     AFK-Staff: "**[%time%]** **[%world%]*X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
     AFK: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
-    Wrong-Password-Staff: "**[%time%]** **[%world%]** ввел неверный пароль"
-    Wrong-Password: "**[%time%]** **[%world%]** ввел неверный пароль"
     Vault-Staff: "**[%time%]** Баланс был изменен с **%oldbal%** на **%newbal%**"
     Vault: "**[%time%]** Баланс был изменен с **%oldbal%** на **%newbal%**"
     LiteBans: "**[%time%]**\nТип наказания: **%type%**\nИгрок: **%executed_on%**\nАдминистратор: **%executor%**\nПричина: **%reason%**\nИстекает: **%expiration%**\n**%silent%**"

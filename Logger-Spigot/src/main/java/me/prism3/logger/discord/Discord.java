@@ -52,7 +52,6 @@ public class Discord {
     private TextChannel commandBlockChannel;
 
     private TextChannel afkChannel;
-    private TextChannel wrongPasswordChannel;
     private TextChannel vaultChannel;
     private TextChannel liteBansChannel;
     private TextChannel advancedBanChannel;
@@ -153,8 +152,6 @@ public class Discord {
 
             // Extras
             final String afkChannelID = this.main.getDiscordFile().get().getString("Discord.Extras.AFK.Channel-ID");
-
-            final String wrongPasswordChannelID = this.main.getDiscordFile().get().getString("Discord.Extras.Wrong-Password.Channel-ID");
 
             final String vaultChannelID = this.main.getDiscordFile().get().getString("Discord.Extras.Vault.Channel-ID");
 
@@ -387,12 +384,6 @@ public class Discord {
 
                 }
 
-                if (this.isValid(wrongPasswordChannelID, "Log-Extras.AuthMe-Wrong-Password")) {
-
-                    this.wrongPasswordChannel = this.jda.getTextChannelById(wrongPasswordChannelID);
-
-                }
-
                 if (this.isValid(vaultChannelID, "Log-Extras.Vault")) {
 
                     this.vaultChannel = this.jda.getTextChannelById(vaultChannelID);
@@ -615,11 +606,6 @@ public class Discord {
     public void afk(Player player, String content, boolean contentInAuthorLine) {
 
         this.discordUtil(player, content, contentInAuthorLine, this.afkChannel);
-    }
-
-    public void wrongPassword(Player player, String content, boolean contentInAuthorLine) {
-
-        this.discordUtil(player, content, contentInAuthorLine, this.wrongPasswordChannel);
     }
 
     public void itemPickup(Player player, String content, boolean contentInAuthorLine) {

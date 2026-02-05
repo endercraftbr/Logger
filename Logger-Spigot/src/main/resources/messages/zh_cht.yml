@@ -1,4 +1,4 @@
-# Messages for Logger Plugin [ Bukkit Version ]
+﻿# Messages for Logger Plugin [ Bukkit Version ]
 # Need Support? Join the Discord Server: https://discord.gg/MfR5mcpVfX
 # Config: 1.8.0.15
 # Plugin Messages
@@ -72,8 +72,6 @@ Files:
   Extras:
     AFK-Staff: "[%time%] [%world%] Staff身分組玩家 <%player%> 掛機於 X= %x%, Y= %y%, Z= %z%"
     AFK: "[%time%] [%world%] <%player%> 掛機於 X= %x%, Y= %y%, Z= %z%"
-    Wrong-Password-Staff: "[%time%] [%world%] Staff身分組玩家 <%player%> 輸入了錯誤密碼"
-    Wrong-Password: "[%time%] [%world%] <%player%> 輸入了錯誤密碼"
     Vault-Staff: "[%time%] <%player%> 金錢變化： %oldbal% 變化至 %newbal%"
     Vault: "[%time%] Staff身分組玩家 <%player%> 金錢變化： %oldbal% 變化至 %newbal%"
     LiteBans: "[%time%] %executor% 已在 %executed_on% 上發生 %type%，原因為 '%reason%'，將於%expiration%到期, %silent%"
@@ -150,8 +148,6 @@ Discord:
   Extras:
     AFK-Staff: "**[%time%]** **[%world%]*X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
     AFK: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
-    Wrong-Password-Staff: "**[%time%]** **[%world%]** 輸入了錯誤的密碼"
-    Wrong-Password: "**[%time%]** **[%world%]** 輸入了錯誤的密碼"
     Vault-Staff: "**[%time%]** 金錢變化，從 **%oldbal%** 至 **%newbal%**"
     Vault: "**[%time%]** 金錢變化，從 **%oldbal%** 至 **%newbal%**"
     LiteBans: "**[%time%]** **%executor%** 已於 **%executed_on%** 上發生 **%type%**，原因為 '**%reason%**'，將於 **%expiration%** 到期, **%silent%**"

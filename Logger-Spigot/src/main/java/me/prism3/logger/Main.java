@@ -217,14 +217,6 @@ public class Main extends JavaPlugin {
 
         }
 
-        if (AuthMeUtil.getAuthMeAPI() != null) {
-
-            this.getServer().getPluginManager().registerEvents(new OnAuthMePassword(), this);
-
-            Log.info("AuthMe Plugin Detected!");
-
-        }
-
         if (VaultUtil.getVaultAPI()) {
 
             if (VaultUtil.getVault() != null) {

@@ -81,8 +81,6 @@ Discord:
   Extras:
     AFK:
       Channel-ID: 'CHANNEL_ID'
-    Wrong-Password:
-      Channel-ID: 'CHANNEL_ID'
     Vault:
       Channel-ID: 'CHANNEL_ID'
     LiteBans:

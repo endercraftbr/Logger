@@ -1,4 +1,4 @@
-# Messages for Logger Plugin [ Bukkit Version ]
+﻿# Messages for Logger Plugin [ Bukkit Version ]
 # Need Support? Join the Discord Server: https://discord.gg/MfR5mcpVfX
 # Config: 1.8.0.15
 # Plugin Messages
@@ -72,8 +72,6 @@ Files:
   Extras:
     AFK-Staff: "[%time%] [%world%] Staff权限组玩家 <%player%> 挂机了，坐标 X= %x%, Y= %y%, Z= %z%"
     AFK: "[%time%] [%world%] <%player%> 挂机了，坐标 X= %x%, Y= %y%, Z= %z%"
-    Wrong-Password-Staff: "[%time%] [%world%] Staff权限组玩家 <%player%> 输入了错误密码"
-    Wrong-Password: "[%time%] [%world%] <%player%> 输入了错误密码"
     Vault-Staff: "[%time%] <%player%> 金钱发生改变： %oldbal% 变化至 %newbal%"
     Vault: "[%time%] Staff权限组玩家 <%player%> 金钱发生改变： %oldbal% 变化至 %newbal%"
     LiteBans: "[%time%] %executor% 已在 %executed_on% 上发生 %type%，原因为 '%reason%'，将于%expiration%到期, %silent%"
@@ -150,8 +148,6 @@ Discord:
   Extras:
     AFK-Staff: "**[%time%]** **[%world%]*X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
     AFK: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
-    Wrong-Password-Staff: "**[%time%]** **[%world%]** 输入了错误的密码"
-    Wrong-Password: "**[%time%]** **[%world%]** 输入了错误的密码"
     Vault-Staff: "**[%time%]** 金钱变化，从 **%oldbal%** 至 **%newbal%**"
     Vault: "**[%time%]** 金钱变化，从 **%oldbal%** 至 **%newbal%**"
     LiteBans: "**[%time%]** **%executor%** 已在 **%executed_on%** 上发生 **%type%**，原因为 '**%reason%**'，将于 **%expiration%** 到期, **%silent%**"

@@ -220,17 +220,6 @@ public class ExternalData {
                 tablesNames.add("afk");
             }
 
-            if (AuthMeUtil.getAuthMeAPI() != null) {
-
-                stsm.executeUpdate(
-                        "CREATE TABLE IF NOT EXISTS wrong_password (id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT," +
-                                " server_name VARCHAR(30), date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(), world VARCHAR(100),"
-                                +
-                                "player_name VARCHAR(100), is_staff TINYINT)");
-
-                tablesNames.add("wrong_password");
-            }
-
             if (VaultUtil.getVaultAPI() && VaultUtil.getVault() != null) {
 
                 stsm.executeUpdate("CREATE TABLE IF NOT EXISTS vault (id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT," +
@@ -780,27 +769,6 @@ public class ExternalData {
         }
     }
 
-    public static void wrongPassword(String serverName, Player player, boolean staff) {
-
-        if (AuthMeUtil.getAuthMeAPI() != null) {
-
-            try (Connection connection = plugin.getExternal().getHikari().getConnection();
-                    final PreparedStatement wrongPassword = connection.prepareStatement("INSERT INTO wrong_password" +
-                            " (server_name, world, player_name, is_staff) VALUES(?,?,?,?)")) {
-
-                wrongPassword.setString(1, serverName);
-                wrongPassword.setString(2, player.getWorld().getName());
-                wrongPassword.setString(3, player.getName());
-                wrongPassword.setBoolean(4, staff);
-
-                wrongPassword.executeUpdate();
-
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
     public static void itemPickup(String serverName, Player player, Material item, int amount, int x, int y, int z,
             String changedName, List<String> enchants, boolean staff) {
 
@@ -1206,13 +1174,6 @@ public class ExternalData {
             if (EssentialsUtil.getEssentialsAPI() != null) {
 
                 stsm.executeUpdate("DELETE FROM afk WHERE date < NOW() - INTERVAL " + externalDataDel + " DAY");
-
-            }
-
-            if (AuthMeUtil.getAuthMeAPI() != null) {
-
-                stsm.executeUpdate(
-                        "DELETE FROM wrong_password WHERE date < NOW() - INTERVAL " + externalDataDel + " DAY");
 
             }
 

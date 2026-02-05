@@ -1,4 +1,4 @@
-# Messages for Logger Plugin [ Bukkit Version ]
+﻿# Messages for Logger Plugin [ Bukkit Version ]
 # Need Support? Join the Discord Server: https://discord.gg/MfR5mcpVfX
 # Config: 1.8.0.15
 # Plugin Messages
@@ -74,8 +74,6 @@ Files:
   Extras:
     AFK-Staff: "[%time%] [%world%] <%player%> Staff-ak AFK egon da hemen X= %x%, Y= %y%, Z= %z%"
     AFK: "[%time%] [%world%] <%player%> Jokatzaileak AFK egon da hemen X= %x%, Y= %y%, Z= %z%"
-    Wrong-Password-Staff: "[%time%] [%world%] | <%player%> Staff-ak pasahitz oker bat jarri du"
-    Wrong-Password: "[%time%] [%world%] | <%player%> Jokatzaileak pasahitz oker bat jarri du"
     Vault-Staff: "[%time%] | <%player%> oreka ekonomikoa aldatu da: %oldbal% tik %newbal% -ra"
     Vault: "[%time%] | <%player%> Staff-en oreka ekonomikoa aldatu da: %oldbal% tik %newbal% -ra"
     LiteBans: "[%time%] | %type% -a pasa da %executed_on% %executor% -gaitik arrazoi honekin '%reason%'  iraunduko du %expiration%, %silent%"
@@ -154,8 +152,6 @@ Discord:
   Extras:
     AFK-Staff: "**[%time%]** **[%world%]*X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
     AFK: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
-    Wrong-Password-Staff: "**[%time%]** **[%world%]** pasahitza txarto jarri du."
-    Wrong-Password: "**[%time%]** **[%world%]** pasahitza txarto jarri du."
     Vault-Staff: "**[%time%]** Bere dirua aldatu da: **%oldbal%** honera **%newbal%**"
     Vault: "**[%time%]** Bere dirua aldatu da: **%oldbal%** honera **%newbal%**"
     LiteBans: "**[%time%] | %type% -a pasa da %executed_on% %executor% -gaitik arrazoi honekin '%reason%'  iraunduko du %expiration%, %silent%**"

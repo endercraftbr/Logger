@@ -1,4 +1,4 @@
-# Messages for Logger Plugin [ Bukkit Version ]
+﻿# Messages for Logger Plugin [ Bukkit Version ]
 # Need Support? Join the Discord Server: https://discord.gg/MfR5mcpVfX
 # Config: 1.8.0.15
 # Plugin Messages
@@ -74,8 +74,6 @@ Files:
   Extras:
     AFK-Staff: "[%time%] [%world%] De medewerker <%player%> is AFK gegaan op X= %x%, Y= %y%, Z= %z%"
     AFK: "[%time%] [%world%] De Speler <%player%> is AFK gegaan bij X= %x%, Y= %y%, Z= %z%"
-    Wrong-Password-Staff: "[%time%] [%world%] De Medewerker <%player%> heeft een verkeerd wachtwoord ingevoerd"
-    Wrong-Password: "[%time%] [%world%] De Speler <%player%> heeft een verkeerd wachtwoord ingevoerd"
     Vault-Staff: "[%time%] Het saldo van de speler <%player%> is veranderd van %oldbal% naar %newbal%"
     Vault: "[%time%] Het saldo van de medewerker <%player%> is veranderd van %oldbal% naar %newbal%"
     LiteBans: "[%time%] Een %type% is uitgevoerd op %executed_on% door %executor% reason want '%reason%' die wil vervallen op: %expiration%, %silent%"
@@ -154,8 +152,6 @@ Discord:
   Extras:
     AFK-Staff: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
     AFK: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
-    Wrong-Password-Staff: "**[%time%]** **[%world%]** heeft een verkeerd wachtwoord ingevoerd"
-    Wrong-Password: "**[%time%]** **[%world%]** heeft een verkeerd wachtwoord ingevoerd"
     Vault-Staff: "**[%time%]** Het saldo is veranderd van **%oldbal%** naar **%newbal%**"
     Vault: "**[%time%]** Het geldbedrag is veranderd van **%oldbal%** naar **%newbal%**"
     LiteBans: "**[%time%]** Een **%type%** is uitgevoerd op **%executed_on%** \"door **%executor%** met de reden: '**%reason%**' die vervalt op: **%expiration%**, **%silent%**"

@@ -33,7 +33,7 @@ public class SQLiteData {
         final PreparedStatement playerChat, playerCommands, consoleCommands, playerSignText, playerJoin, playerLeave,
                 playerDeath, playerTeleport, blockPlace, blockBreak, tps, ram, playerKick, portalCreation, playerLevel,
                 bucketFill, bucketEmpty, anvil, serverStart, serverStop, itemDrop, enchant, bookEditing, afk,
-                wrongPassword, itemPickup, furnace, rCon, gameMode, craft, vault, registration, primedTNT,
+                itemPickup, furnace, rCon, gameMode, craft, vault, registration, primedTNT,
                 chestInteraction, liteBans,
                 advancedBan, commandBlock, woodStripping, entityDeath, signChange;
 
@@ -216,18 +216,6 @@ public class SQLiteData {
 
                 afk.executeUpdate();
                 afk.close();
-            }
-
-            if (AuthMeUtil.getAuthMeAPI() != null) {
-
-                wrongPassword = plugin.getSqLite().getConnection()
-                        .prepareStatement("CREATE TABLE IF NOT EXISTS wrong_password" +
-                                "(server_name TEXT(30), date TIMESTAMP DEFAULT CURRENT_TIMESTAMP PRIMARY KEY, world TEXT(100), player_name TEXT(40),"
-                                +
-                                "is_staff INTEGER)");
-
-                wrongPassword.executeUpdate();
-                wrongPassword.close();
             }
 
             if (VaultUtil.getVaultAPI() && VaultUtil.getVault() != null) {
@@ -850,26 +838,6 @@ public class SQLiteData {
         }
     }
 
-    public static void insertWrongPassword(String serverName, Player player, boolean isStaff) {
-
-        try {
-            final PreparedStatement wrongPasswordStatement = plugin.getSqLite().getConnection().prepareStatement(
-                    "INSERT INTO wrong_password (server_name, date, world, player_name, is_staff) VALUES (?,?,?,?,?)");
-            wrongPasswordStatement.setString(1, serverName);
-            wrongPasswordStatement.setString(2, dateTimeFormatter.format(ZonedDateTime.now()));
-            wrongPasswordStatement.setString(3, player.getWorld().getName());
-            wrongPasswordStatement.setString(4, player.getName());
-            wrongPasswordStatement.setBoolean(5, isStaff);
-
-            wrongPasswordStatement.executeUpdate();
-            wrongPasswordStatement.close();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-    }
-
     public static void insertItemPickup(String serverName, Player player, Material item, int amount, int x, int y,
             int z, String changed_name, List<String> enchants, boolean isStaff) {
         try {
@@ -1316,16 +1284,6 @@ public class SQLiteData {
 
                 afk.executeUpdate();
                 afk.close();
-
-            }
-
-            if (AuthMeUtil.getAuthMeAPI() != null) {
-
-                final PreparedStatement wrongPassword = plugin.getSqLite().getConnection().prepareStatement(
-                        "DELETE FROM wrong_password WHERE date <= datetime('now','-" + sqliteDataDel + " day')");
-
-                wrongPassword.executeUpdate();
-                wrongPassword.close();
 
             }
 

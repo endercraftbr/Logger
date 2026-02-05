@@ -69,7 +69,7 @@
         <dependency>
             <groupId>me.prism3</groupId>
             <artifactId>Logger-Velocity</artifactId>
-            <version>1.8.0.15</version>
+            <version>1.8.0.16</version>
         </dependency>
     </dependencies>
 </project>

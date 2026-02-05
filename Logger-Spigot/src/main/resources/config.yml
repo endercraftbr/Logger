@@ -58,7 +58,6 @@ Log-Server:
   Command-Block: true
 Log-Extras:
   Essentials-AFK: true
-  AuthMe-Wrong-Password: true
   Vault: true
   LiteBans: true
   AdvancedBan: true

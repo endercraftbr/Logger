@@ -1,4 +1,4 @@
-# Messages for Logger Plugin [ Bukkit Version ]
+﻿# Messages for Logger Plugin [ Bukkit Version ]
 # Need Support? Join the Discord Server: https://discord.gg/MfR5mcpVfX
 # Config: 1.8.0.15
 # Plugin Messages
@@ -72,8 +72,6 @@ Files:
   Extras:
     AFK-Staff: "[%time%] [%world%] الموظف <%player%> ذهب AFK في X= %x%, Y= %y%, Z= %z%"
     AFK: "[%time%] [%world%] اللاعب <%player%> ذهب AFK في X= %x%, Y= %y%, Z= %z%"
-    Wrong-Password-Staff: "[%time%] [%world%] قام الموظف <%player%> بإدخال كلمة مرور خاطئة"
-    Wrong-Password: "[%time%] [%world%] قام اللاعب <%player%> بإدخال كلمة مرور خاطئة"
     Vault-Staff: "[%time%] رصيد اللاعب <%player%> تغير من %oldbal% إلى %newbal%"
     Vault: "[%time%] رصيد الموظف <%player%> تغير من %oldbal% إلى %newbal%"
     LiteBans: "[%time%] حدث %type% في %executed_on% بواسطة %executor% بسبب '%reason%' الذي سينتهي في%expiration%،%silent%"
@@ -150,8 +148,6 @@ Discord:
   Extras:
     AFK-Staff: "**[%time%]** **[%world%]*X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
     AFK: "**[%time%]** **[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%**"
-    Wrong-Password-Staff: "**[%time%]** **[%world%]** أدخل كلمة مرور خاطئة"
-    Wrong-Password: "**[%time%]** **[%world%]** أدخل كلمة مرور خاطئة"
     Vault-Staff: "**[%time%]** الرصيد تغير من **%oldbal%** إلى **%newbal%**"
     Vault: "**[%time%]** الرصيد تغير من **%oldbal%** إلى **%newbal%**"
     LiteBans: "**[%time%] حدث %type% في %executed_on% بواسطة %executor% بسبب '%reason%' الذي سينتهي في%expiration%،%silent%**"
