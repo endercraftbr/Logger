@@ -114,6 +114,10 @@
               <pattern>javax.annotation</pattern>
               <shadedPattern>me.prism3.javax.annotation</shadedPattern>
             </relocation>
+            <relocation>
+              <pattern>com.tcoded.folialib</pattern>
+              <shadedPattern>me.prism3.logger.lib.folialib</shadedPattern>
+            </relocation>
           </relocations>
         </configuration>
       </plugin>
@@ -160,6 +164,10 @@
     <repository>
       <id>opencollab-snapshot</id>
       <url>https://repo.opencollab.dev/main/</url>
+    </repository>
+    <repository>
+      <id>tcoded-releases</id>
+      <url>https://repo.tcoded.com/releases</url>
     </repository>
   </repositories>
   <dependencies>

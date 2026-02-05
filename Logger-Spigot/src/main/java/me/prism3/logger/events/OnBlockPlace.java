@@ -66,15 +66,20 @@ public class OnBlockPlace implements Listener {
 
                     }
 
+                    // Database writes async to prevent blocking region threads on Folia
                     if (Data.isExternal && this.main.getExternal().isConnected()) {
-
-                        ExternalData.blockPlace(Data.serverName, player, blockType.toString(), x, y, z, true);
-
+                        final int finalX = x, finalY = y, finalZ = z;
+                        final String blockTypeStr = blockType.toString();
+                        this.main.getAsyncDatabase().executeAsync(() -> 
+                            ExternalData.blockPlace(Data.serverName, player, blockTypeStr, finalX, finalY, finalZ, true)
+                        );
                     }
 
                     if (Data.isSqlite && this.main.getSqLite().isConnected()) {
-
-                        SQLiteData.insertBlockPlace(Data.serverName, player, blockType, true);
+                        final Material finalBlockType = blockType;
+                        this.main.getAsyncDatabase().executeAsync(() -> 
+                            SQLiteData.insertBlockPlace(Data.serverName, player, finalBlockType, true)
+                        );
                     }
 
                     return;
@@ -114,24 +119,32 @@ public class OnBlockPlace implements Listener {
                 }
             }
 
+            // Database writes async to prevent blocking region threads on Folia
             // External
             if (Data.isExternal && this.main.getExternal().isConnected()) {
-
-                try {
-
-                    ExternalData.blockPlace(Data.serverName, player, blockType.toString(), x, y, z, player.hasPermission(Data.loggerStaffLog));
-
-                } catch (Exception e) { e.printStackTrace(); }
+                final int finalX = x, finalY = y, finalZ = z;
+                final String blockTypeStr = blockType.toString();
+                final boolean isStaff = player.hasPermission(Data.loggerStaffLog);
+                this.main.getAsyncDatabase().executeAsync(() -> {
+                    try {
+                        ExternalData.blockPlace(Data.serverName, player, blockTypeStr, finalX, finalY, finalZ, isStaff);
+                    } catch (Exception e) { 
+                        e.printStackTrace(); 
+                    }
+                });
             }
 
             // SQLite
             if (Data.isSqlite && this.main.getSqLite().isConnected()) {
-
-                try {
-
-                    SQLiteData.insertBlockPlace(Data.serverName, player, blockType, player.hasPermission(Data.loggerStaffLog));
-
-                } catch (Exception e) { e.printStackTrace(); }
+                final Material finalBlockType = blockType;
+                final boolean isStaff = player.hasPermission(Data.loggerStaffLog);
+                this.main.getAsyncDatabase().executeAsync(() -> {
+                    try {
+                        SQLiteData.insertBlockPlace(Data.serverName, player, finalBlockType, isStaff);
+                    } catch (Exception e) { 
+                        e.printStackTrace(); 
+                    }
+                });
             }
         }
     }

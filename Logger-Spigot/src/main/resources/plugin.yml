@@ -2,6 +2,7 @@ name: Logger
 version: ${project.version}
 main: me.prism3.logger.Main
 api-version: 1.13
+folia-supported: true
 authors: [ Prism3, Sidna ]
 description: Log all Activities from Players and Server Side!
 softdepend: [Essentials, Vault, PlaceholderAPI, LiteBans, AdvancedBan, PlaceholderAPI, Geyser, Floodgate, ViaVersion, SuperiorSkyblock2]

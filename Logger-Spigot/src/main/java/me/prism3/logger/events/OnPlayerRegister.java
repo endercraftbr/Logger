@@ -3,6 +3,7 @@ package me.prism3.logger.events;
 import me.prism3.logger.Main;
 import me.prism3.logger.database.external.ExternalData;
 import me.prism3.logger.database.sqlite.global.SQLiteData;
+import me.prism3.logger.utils.BedrockChecker;
 import me.prism3.logger.utils.Data;
 import me.prism3.logger.utils.FileHandler;
 import me.prism3.logger.utils.Log;
@@ -33,6 +34,11 @@ public class OnPlayerRegister {
     }
 
     private void onRegister(Player player) {
+
+        // Respect exempt permission - don't log exempt players or Bedrock players
+        if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) {
+            return;
+        }
 
         final String playerName = player.getName();
 
@@ -66,24 +72,29 @@ public class OnPlayerRegister {
             }
         }
 
+        // Database writes async to prevent blocking region threads on Folia
+        final String finalDateFormatted = dateFormat.format(ZonedDateTime.now());
+        
         // External
         if (Data.isExternal && this.main.getExternal().isConnected()) {
-
-            try {
-
-                ExternalData.playerRegistration(Data.serverName, player, dateFormat.format(ZonedDateTime.now()));
-
-            } catch (Exception e) { e.printStackTrace(); }
+            this.main.getAsyncDatabase().executeAsync(() -> {
+                try {
+                    ExternalData.playerRegistration(Data.serverName, player, finalDateFormatted);
+                } catch (Exception e) { 
+                    e.printStackTrace(); 
+                }
+            });
         }
 
         // SQLite
         if (Data.isSqlite && this.main.getSqLite().isConnected()) {
-
-            try {
-
-                SQLiteData.insertRegistration(Data.serverName, player, dateFormat.format(ZonedDateTime.now()));
-
-            } catch (Exception e) { e.printStackTrace(); }
+            this.main.getAsyncDatabase().executeAsync(() -> {
+                try {
+                    SQLiteData.insertRegistration(Data.serverName, player, finalDateFormatted);
+                } catch (Exception e) { 
+                    e.printStackTrace(); 
+                }
+            });
         }
     }
 }

@@ -86,16 +86,19 @@ public class OnPlayerJoin implements Listener {
 
                     }
 
+                    // Database writes async to prevent blocking region threads on Folia
                     if (Data.isExternal && this.main.getExternal().isConnected()) {
-
-                        ExternalData.playerJoin(Data.serverName, player, x, y, z, ip, true);
-
+                        final int finalX = x, finalY = y, finalZ = z;
+                        final InetSocketAddress finalIp = ip;
+                        this.main.getAsyncDatabase().executeAsync(() -> 
+                            ExternalData.playerJoin(Data.serverName, player, finalX, finalY, finalZ, finalIp, true)
+                        );
                     }
 
                     if (Data.isSqlite && this.main.getSqLite().isConnected()) {
-
-                        SQLiteData.insertPlayerJoin(Data.serverName, player, true);
-
+                        this.main.getAsyncDatabase().executeAsync(() -> 
+                            SQLiteData.insertPlayerJoin(Data.serverName, player, true)
+                        );
                     }
 
                     return;
@@ -135,24 +138,31 @@ public class OnPlayerJoin implements Listener {
                 }
             }
 
+            // Database writes async to prevent blocking region threads on Folia
             // External
             if (Data.isExternal && this.main.getExternal().isConnected()) {
-
-                try {
-
-                    ExternalData.playerJoin(Data.serverName, player, x, y, z, ip, player.hasPermission(Data.loggerStaffLog));
-
-                } catch (Exception e) { e.printStackTrace(); }
+                final int finalX = x, finalY = y, finalZ = z;
+                final InetSocketAddress finalIp = ip;
+                final boolean isStaff = player.hasPermission(Data.loggerStaffLog);
+                this.main.getAsyncDatabase().executeAsync(() -> {
+                    try {
+                        ExternalData.playerJoin(Data.serverName, player, finalX, finalY, finalZ, finalIp, isStaff);
+                    } catch (Exception e) { 
+                        e.printStackTrace(); 
+                    }
+                });
             }
 
             // SQLite
             if (Data.isSqlite && this.main.getSqLite().isConnected()) {
-
-                try {
-
-                    SQLiteData.insertPlayerJoin(Data.serverName, player, player.hasPermission(Data.loggerStaffLog));
-
-                } catch (Exception e) { e.printStackTrace(); }
+                final boolean isStaff = player.hasPermission(Data.loggerStaffLog);
+                this.main.getAsyncDatabase().executeAsync(() -> {
+                    try {
+                        SQLiteData.insertPlayerJoin(Data.serverName, player, isStaff);
+                    } catch (Exception e) { 
+                        e.printStackTrace(); 
+                    }
+                });
             }
         }
     }

@@ -1,8 +1,10 @@
 package me.prism3.logger;
 
+import com.tcoded.folialib.FoliaLib;
 import me.prism3.logger.api.*;
 import me.prism3.logger.commands.CommandManager;
 import me.prism3.logger.commands.subcommands.PlayerInventory;
+import me.prism3.logger.database.AsyncDatabase;
 import me.prism3.logger.database.external.External;
 import me.prism3.logger.database.external.ExternalData;
 import me.prism3.logger.database.external.ExternalUpdater;
@@ -31,6 +33,9 @@ import static me.prism3.logger.utils.Data.*;
 
 public class Main extends JavaPlugin {
 
+    private FoliaLib foliaLib;
+    private AsyncDatabase asyncDatabase;
+
     private Messages messages;
 
     private External external;
@@ -47,6 +52,12 @@ public class Main extends JavaPlugin {
         this.saveDefaultConfig();
 
         Log.setup(this.getLogger());
+
+        // Initialize FoliaLib for Folia/Paper/Spigot scheduler abstraction
+        this.foliaLib = new FoliaLib(this);
+        
+        // Initialize async database utility for non-blocking database operations
+        this.asyncDatabase = new AsyncDatabase();
 
         Data.initializer();
 
@@ -92,6 +103,10 @@ public class Main extends JavaPlugin {
 
         this.loadPluginDepends();
 
+        // Platform detection
+        String platform = this.foliaLib.isFolia() ? "Folia" : (this.foliaLib.isPaper() ? "Paper" : "Spigot");
+        Log.info("Running on " + ChatColor.AQUA + platform + ChatColor.RESET + " platform");
+
         Log.info(ChatColor.GOLD + "Thanks to everyone's contributions that helped made this project possible!");
 
         Log.info("Plugin Enabled!");
@@ -101,6 +116,11 @@ public class Main extends JavaPlugin {
 
     @Override
     public void onDisable() {
+
+        // Cancel all FoliaLib scheduled tasks
+        if (this.foliaLib != null) {
+            this.foliaLib.getScheduler().cancelAllTasks();
+        }
 
         new Stop().run();
 
@@ -154,8 +174,13 @@ public class Main extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new OnCraft(), this);
         this.getServer().getPluginManager().registerEvents(new OnChestInteraction(), this);
 
-        this.getServer().getScheduler().scheduleSyncRepeatingTask(this, new TPS(), 300L, Data.ramTpsChecker);
-        this.getServer().getScheduler().scheduleSyncRepeatingTask(this, new RAM(), 300L, Data.ramTpsChecker);
+        // TPS/RAM monitoring - disabled on Folia (incompatible with multi-threaded architecture)
+        if (!this.foliaLib.isFolia()) {
+            this.foliaLib.getScheduler().runTimer(new TPS(), 300L, Data.ramTpsChecker);
+            this.foliaLib.getScheduler().runTimer(new RAM(), 300L, Data.ramTpsChecker);
+        } else {
+            Log.warning("TPS/RAM monitoring disabled (incompatible with Folia)");
+        }
 
         // Version Exceptions
         if (VersionUtil.SERVER_VERSION.isAtLeast(NmsVersions.v1_13_R1)) {
@@ -223,14 +248,20 @@ public class Main extends JavaPlugin {
 
                 final OnVault vault = new OnVault();
                 this.getServer().getPluginManager().registerEvents(vault, this);
-                this.getServer().getScheduler().scheduleSyncRepeatingTask(this, vault, 10L, Data.vaultChecker);
+                
+                // Vault balance checking - disabled on Folia (player iteration requires entity schedulers)
+                if (!this.foliaLib.isFolia()) {
+                    this.foliaLib.getScheduler().runTimer(vault, 10L, Data.vaultChecker);
+                } else {
+                    Log.warning("Vault balance tracking disabled (incompatible with Folia)");
+                }
             }
             Log.info("Vault Plugin Detected!");
         }
 
         if (LiteBansUtil.getLiteBansAPI() != null) {
 
-            this.getServer().getScheduler().scheduleSyncDelayedTask(this, new OnLiteBanEvents(), 10L);
+            this.foliaLib.getScheduler().runLater(new OnLiteBanEvents(), 10L);
 
             Log.info("LiteBans Plugin Detected!");
         }
@@ -287,5 +318,13 @@ public class Main extends JavaPlugin {
 
     public Messages getMessages() {
         return this.messages;
+    }
+
+    public FoliaLib getFoliaLib() {
+        return this.foliaLib;
+    }
+
+    public AsyncDatabase getAsyncDatabase() {
+        return this.asyncDatabase;
     }
 }
