@@ -1,14 +1,11 @@
 package me.prism3.loggervelocity.utils;
 
-import me.prism3.loggervelocity.api.LiteBansUtil;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.attribute.FileTime;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import static me.prism3.loggervelocity.utils.Data.fileDeletion;
@@ -25,7 +22,6 @@ public class FileHandler {
     private static File serverStartLogFolder;
     private static File serverStopLogFolder;
     private static File ramLogFolder;
-    private static File liteBansLogFolder;
 
     private static File staffLogFile;
     private static File chatLogFile;
@@ -36,219 +32,186 @@ public class FileHandler {
     private static File serverStartLogFile;
     private static File serverStopLogFile;
     private static File ramLogFile;
-    private static File liteBansBansLogFile;
-    private static File liteBansMuteLogFile;
-    private static File liteBansKickLogFile;
 
     public FileHandler(File dataFolder) {
-
-        dataFolder.mkdir();
-
         final File logsFolder = new File(dataFolder, "Logs");
-        logsFolder.mkdirs();
 
         final Date date = new Date();
         final SimpleDateFormat filenameDateFormat = new SimpleDateFormat("dd-MM-yyyy");
+        final String dateStr = filenameDateFormat.format(date);
 
         staffLogFolder = new File(logsFolder, "Staff");
-        staffLogFile = new File(staffLogFolder, filenameDateFormat.format(date) + ".log");
+        staffLogFile = new File(staffLogFolder, dateStr + ".log");
 
         chatLogFolder = new File(logsFolder, "Player Chat");
-        chatLogFile = new File(chatLogFolder, filenameDateFormat.format(date) + ".log");
+        chatLogFile = new File(chatLogFolder, dateStr + ".log");
 
-        playerCommandLogFolder = new File(logsFolder, "Player Commands");
-        playerCommandLogFile = new File(playerCommandLogFolder, filenameDateFormat.format(date) + ".log");
+        playerCommandLogFolder = new File(logsFolder, "Player Command");
+        playerCommandLogFile = new File(playerCommandLogFolder, dateStr + ".log");
 
         loginLogFolder = new File(logsFolder, "Player Login");
-        loginLogFile = new File(loginLogFolder, filenameDateFormat.format(date) + ".log");
+        loginLogFile = new File(loginLogFolder, dateStr + ".log");
 
         leaveLogFolder = new File(logsFolder, "Player Leave");
-        leaveLogFile = new File(leaveLogFolder, filenameDateFormat.format(date) + ".log");
+        leaveLogFile = new File(leaveLogFolder, dateStr + ".log");
 
-        consoleCommandLogFolder = new File(logsFolder, "Console Commands");
-        consoleCommandLogFile = new File(consoleCommandLogFolder, filenameDateFormat.format(date) + ".log");
+        consoleCommandLogFolder = new File(logsFolder, "Server Commands");
+        consoleCommandLogFile = new File(consoleCommandLogFolder, dateStr + ".log");
 
         serverStartLogFolder = new File(logsFolder, "Server Start");
-        serverStartLogFile = new File(serverStartLogFolder, filenameDateFormat.format(date) + ".log");
+        serverStartLogFile = new File(serverStartLogFolder, dateStr + ".log");
 
         serverStopLogFolder = new File(logsFolder, "Server Stop");
-        serverStopLogFile = new File(serverStopLogFolder, filenameDateFormat.format(date) + ".log");
+        serverStopLogFile = new File(serverStopLogFolder, dateStr + ".log");
 
         ramLogFolder = new File(logsFolder, "RAM");
-        ramLogFile = new File(ramLogFolder, filenameDateFormat.format(date) + ".log");
-
-        liteBansLogFolder = new File(logsFolder, "LiteBans");
-
-        final File liteBansBansLogFolder = new File(liteBansLogFolder, "Bans");
-        liteBansBansLogFile = new File(liteBansBansLogFolder, filenameDateFormat.format(date) + ".log");
-
-        final File liteBansMuteLogFolder = new File(liteBansLogFolder, "Mutes");
-        liteBansMuteLogFile = new File(liteBansMuteLogFolder, filenameDateFormat.format(date) + ".log");
-
-        final File liteBansKickLogFolder = new File(liteBansLogFolder, "Kick");
-        liteBansKickLogFile = new File(liteBansKickLogFolder, filenameDateFormat.format(date) + ".log");
-
-        try {
-
-            if (isStaffEnabled) staffLogFolder.mkdir();
-            chatLogFolder.mkdir();
-            playerCommandLogFolder.mkdir();
-            loginLogFolder.mkdir();
-            leaveLogFolder.mkdir();
-            consoleCommandLogFolder.mkdir();
-            serverStartLogFolder.mkdir();
-            serverStopLogFolder.mkdir();
-            ramLogFolder.mkdir();
-            if (LiteBansUtil.getLiteBansAPI().isPresent()) {
-
-                liteBansLogFolder.mkdir();
-                liteBansBansLogFolder.mkdir();
-                liteBansMuteLogFolder.mkdir();
-                liteBansKickLogFolder.mkdir();
-            }
-
-            if (isStaffEnabled) staffLogFile.createNewFile();
-            chatLogFile.createNewFile();
-            playerCommandLogFile.createNewFile();
-            loginLogFile.createNewFile();
-            leaveLogFile.createNewFile();
-            consoleCommandLogFile.createNewFile();
-            serverStartLogFile.createNewFile();
-            serverStopLogFile.createNewFile();
-            ramLogFile.createNewFile();
-            if (LiteBansUtil.getLiteBansAPI().isPresent()) {
-
-                liteBansBansLogFile.createNewFile();
-                liteBansMuteLogFile.createNewFile();
-                liteBansKickLogFile.createNewFile();
-            }
-
-        } catch (IOException e) { e.printStackTrace(); }
+        ramLogFile = new File(ramLogFolder, dateStr + ".log");
     }
 
-    public static File getStaffLogFile() { return staffLogFile; }
+    public static File getStaffLogFile() {
+        return staffLogFile;
+    }
 
-    public static File getChatLogFile() { return chatLogFile; }
+    public static File getChatLogFile() {
+        return chatLogFile;
+    }
 
-    public static File getPlayerCommandLogFile() { return playerCommandLogFile; }
+    public static File getPlayerCommandLogFile() {
+        return playerCommandLogFile;
+    }
 
-    public static File getLoginLogFile() { return loginLogFile; }
+    public static File getLoginLogFile() {
+        return loginLogFile;
+    }
 
-    public static File getLeaveLogFile() { return leaveLogFile; }
+    public static File getLeaveLogFile() {
+        return leaveLogFile;
+    }
 
-    public static File getConsoleCommandLogFile() { return consoleCommandLogFile; }
+    public static File getConsoleCommandLogFile() {
+        return consoleCommandLogFile;
+    }
 
-    public static File getServerStartLogFile() { return serverStartLogFile; }
+    public static File getServerStartLogFile() {
+        return serverStartLogFile;
+    }
 
-    public static File getServerStopLogFile() { return serverStopLogFile; }
+    public static File getServerStopLogFile() {
+        return serverStopLogFile;
+    }
 
-    public static File getRamLogFile() { return ramLogFile; }
-
-    public static File getLiteBansBansLogFile() { return liteBansBansLogFile; }
-
-    public static File getLiteBansMuteLogFile() { return liteBansMuteLogFile; }
-
-    public static File getLiteBansKickLogFile() { return liteBansKickLogFile; }
-
+    public static File getRamLogFile() {
+        return ramLogFile;
+    }
 
     private void deleteFile(File file) {
-
-        if (fileDeletion <= 0 ) { return; }
-
-        FileTime creationTime = null;
+        if (fileDeletion <= 0 || file == null || !file.exists()) {
+            return;
+        }
 
         try {
+            FileTime creationTime = (FileTime) Files.getAttribute(file.toPath(), "creationTime");
+            if (creationTime != null) {
+                final long offset = System.currentTimeMillis() - creationTime.toMillis();
+                final long maxAge = TimeUnit.DAYS.toMillis(fileDeletion);
+                if (offset > maxAge) {
+                    file.delete();
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
-            creationTime = (FileTime) Files.getAttribute(file.toPath(), "creationTime");
-
-        } catch (IOException e) { e.printStackTrace(); }
-
-        assert creationTime != null;
-        final long offset = System.currentTimeMillis() - creationTime.toMillis();
-        final long fileDeletionDays = fileDeletion;
-        final long maxAge = TimeUnit.DAYS.toMillis(fileDeletionDays);
-
-        if (offset > maxAge) file.delete();
-
+    private void deleteFilesInFolder(File folder) {
+        if (folder != null && folder.exists() && folder.isDirectory()) {
+            File[] files = folder.listFiles();
+            if (files != null) {
+                for (File f : files) {
+                    this.deleteFile(f);
+                }
+            }
+        }
     }
 
     public void deleteFiles() {
-
-        if (fileDeletion <= 0 ) return;
+        if (fileDeletion <= 0)
+            return;
 
         if (isStaffEnabled) {
-
-            for (File staffLog : Objects.requireNonNull(staffLogFolder.listFiles())) {
-
-                this.deleteFile(staffLog);
-
-            }
+            deleteFilesInFolder(staffLogFolder);
         }
 
-        for (File chatLog : Objects.requireNonNull(chatLogFolder.listFiles()))
-        {
+        deleteFilesInFolder(chatLogFolder);
+        deleteFilesInFolder(playerCommandLogFolder);
+        deleteFilesInFolder(loginLogFolder);
+        deleteFilesInFolder(leaveLogFolder);
+        deleteFilesInFolder(consoleCommandLogFolder);
+        deleteFilesInFolder(serverStartLogFolder);
+        deleteFilesInFolder(serverStopLogFolder);
+        deleteFilesInFolder(ramLogFolder);
+    }
 
-            this.deleteFile(chatLog);
-
+    public static void logToFile(String eventType, String message) {
+        if (!Data.isLogToFiles) {
+            return;
         }
 
-        for (File commandsLog : Objects.requireNonNull(playerCommandLogFolder.listFiles()))
-        {
-
-            this.deleteFile(commandsLog);
-
+        File file;
+        switch (eventType) {
+            case "Player-Chat":
+                file = chatLogFile;
+                break;
+            case "Player-Chat-Staff":
+                file = staffLogFile;
+                break;
+            case "Player-Command":
+                file = playerCommandLogFile;
+                break;
+            case "Player-Command-Staff":
+                file = staffLogFile;
+                break;
+            case "Player-Login":
+                file = loginLogFile;
+                break;
+            case "Player-Login-Staff":
+                file = staffLogFile;
+                break;
+            case "Player-Leave":
+                file = leaveLogFile;
+                break;
+            case "Player-Leave-Staff":
+                file = staffLogFile;
+                break;
+            case "Server-Side.Console-Commands":
+            case "Server-Side.Manual-Log":
+                file = consoleCommandLogFile;
+                break;
+            case "Server-Side.Start":
+                file = serverStartLogFile;
+                break;
+            case "Server-Side.Stop":
+                file = serverStopLogFile;
+                break;
+            case "Server-Side.RAM":
+                file = ramLogFile;
+                break;
+            default:
+                return;
         }
 
-        for (File loginLog : Objects.requireNonNull(loginLogFolder.listFiles()))
-        {
+        if (file == null)
+            return;
 
-            this.deleteFile(loginLog);
-
+        if (file.getParentFile() != null && !file.getParentFile().exists()) {
+            file.getParentFile().mkdirs();
         }
 
-        for (File leaveLog : Objects.requireNonNull(leaveLogFolder.listFiles()))
-        {
-
-            this.deleteFile(leaveLog);
-
-        }
-
-        for (File consoleCommandsLog : Objects.requireNonNull(consoleCommandLogFolder.listFiles()))
-        {
-
-            this.deleteFile(consoleCommandsLog);
-
-        }
-
-        for (File serverStartLog : Objects.requireNonNull(serverStartLogFolder.listFiles()))
-        {
-
-            this.deleteFile(serverStartLog);
-
-        }
-
-        for (File serverStopLog : Objects.requireNonNull(serverStopLogFolder.listFiles()))
-        {
-
-            this.deleteFile(serverStopLog);
-
-        }
-
-        for (File ramLog : Objects.requireNonNull(ramLogFolder.listFiles()))
-        {
-
-            this.deleteFile(ramLog);
-
-        }
-
-        if (LiteBansUtil.getLiteBansAPI().isPresent()) {
-
-            for (File liteBansLog : Objects.requireNonNull(liteBansLogFolder.listFiles()))
-            {
-
-                this.deleteFile(liteBansLog);
-
-            }
+        try (java.io.BufferedWriter out = new java.io.BufferedWriter(new java.io.FileWriter(file, true))) {
+            out.write(message);
+            out.newLine();
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
         }
     }
 }

@@ -50,19 +50,15 @@ public class Data {
     public static boolean isCommandsToBlock;
     public static boolean isCommandsToLog;
     public static boolean isPlayerIP;
-    public static boolean isLiteBansBan;
-    public static boolean isLiteBansTempBan;
-    public static boolean isLiteBansIpBan;
-    public static boolean isLiteBansTempIpBan;
-    public static boolean isLiteBansMute;
-    public static boolean isLiteBansTempMute;
-    public static boolean isLiteBansKick;
+    public static boolean isServerSwitch;
+    public static boolean isKick;
+
 
     // Permission String
     public static String loggerStaff;
     public static String loggerReload;
-    public static String loggerLog;
-    public static String loggerLogDiscord;
+    public static String loggerExempt;
+    public static String loggerExemptDiscord;
     public static String loggerStaffLog;
 
     public void initializeDateFormatter() {
@@ -81,14 +77,19 @@ public class Data {
 
     public void initializeListOfStrings() {
 
-        commandsToBlock = this.main.getConfig().getStringList("Player-Commands.Commands-to-Block");
-        commandsToLog = this.main.getConfig().getStringList("Player-Commands.Commands-to-Log");
-        final String discordCommandIgnorePath = "Player-Commands.Discord-Commands-to-Ignore";
-        final List<String> configuredDiscordCommandPatterns = this.main.getConfig().get(discordCommandIgnorePath) == null
+        commandsToBlock = this.main.getConfig().getStringList("Player-Command.Commands-to-Block");
+        commandsToLog = this.main.getConfig().getStringList("Player-Command.Commands-to-Log");
+
+        final String discordCommandIgnorePath = this.main.getConfig().get("Player-Command.Discord-Commands-to-Ignore") != null
+                ? "Player-Command.Discord-Commands-to-Ignore"
+                : "Player-Commands.Discord-Commands-to-Ignore";
+        final List<String> configuredPatterns = this.main.getConfig().get(discordCommandIgnorePath) == null
                 ? Collections.emptyList()
                 : this.main.getConfig().getStringList(discordCommandIgnorePath);
-        discordCommandIgnorePatterns = DiscordCommandFilter.compile(configuredDiscordCommandPatterns,
-                message -> this.main.getLogger().warn(message));
+        discordCommandIgnorePatterns = DiscordCommandFilter.compile(
+                configuredPatterns,
+                message -> this.main.getSLF4JLogger().warn(message));
+
         dbType = this.main.getConfig().getString("Database.Type");
         dbHost = this.main.getConfig().getString("Database.Host");
         dbUserName = this.main.getConfig().getString("Database.Username");
@@ -117,20 +118,22 @@ public class Data {
 
         isExternal = this.main.getConfig().getBoolean("Database.Enable");
         isSqlite = this.main.getConfig().getBoolean("SQLite.Enable");
-        isLogToFiles = this.main.getConfig().getBoolean("Log-to-Files");
+        if (this.main.getConfig().get("Files.Enabled") != null) {
+            isLogToFiles = this.main.getConfig().getBoolean("Files.Enabled", true);
+        } else if (this.main.getConfig().get("Log-to-Files") != null) {
+            isLogToFiles = this.main.getConfig().getBoolean("Log-to-Files", true);
+        } else {
+            isLogToFiles = true;
+        }
         isStaffEnabled = this.main.getConfig().getBoolean("Staff.Enabled");
-        isWhitelisted = this.main.getConfig().getBoolean("Player-Commands.Whitelist-Commands");
-        isBlacklisted = this.main.getConfig().getBoolean("Player-Commands.Blacklist-Commands");
-        isCommandsToBlock = this.main.getConfig().getBoolean("Player-Commands.Blacklist-Commands");
-        isCommandsToLog = this.main.getConfig().getBoolean("Player-Commands.Whitelist-Commands");
+        isWhitelisted = this.main.getConfig().getBoolean("Player-Command.Whitelist-Commands");
+        isBlacklisted = this.main.getConfig().getBoolean("Player-Command.Blacklist-Commands");
+        isCommandsToBlock = this.main.getConfig().getBoolean("Player-Command.Blacklist-Commands");
+        isCommandsToLog = this.main.getConfig().getBoolean("Player-Command.Whitelist-Commands");
         isPlayerIP = this.main.getConfig().getBoolean("Player-Login.Player-IP");
-        isLiteBansIpBan = this.main.getConfig().getBoolean("LiteBans.IP-Ban");
-        isLiteBansTempIpBan = this.main.getConfig().getBoolean("LiteBans.Temp-IP-Ban");
-        isLiteBansBan = this.main.getConfig().getBoolean("LiteBans.Ban");
-        isLiteBansTempBan = this.main.getConfig().getBoolean("LiteBans.Temp-Ban");
-        isLiteBansMute = this.main.getConfig().getBoolean("LiteBans.Mute");
-        isLiteBansTempMute = this.main.getConfig().getBoolean("LiteBans.Temp-Mute");
-        isLiteBansKick = this.main.getConfig().getBoolean("LiteBans.Kick");
+        isServerSwitch = this.main.getConfig().getBoolean("Log-Player.Server-Switch");
+        isKick = this.main.getConfig().getBoolean("Log-Player.Kick");
+
 
     }
 
@@ -138,8 +141,8 @@ public class Data {
 
         loggerStaff = "loggerproxy.staff";
         loggerReload = "loggerproxy.reload";
-        loggerLog = "loggerproxy.log";
-        loggerLogDiscord = "loggerproxy.log.discord";
+        loggerExempt = "loggerproxy.exempt";
+        loggerExemptDiscord = "loggerproxy.exempt.discord";
         loggerStaffLog = "loggerproxy.staff.log";
 
     }

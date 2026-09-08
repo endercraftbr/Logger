@@ -7,20 +7,14 @@ import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
 import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
-import me.prism3.loggervelocity.api.LiteBansUtil;
+import me.prism3.logger_core.database.DatabaseConfig;
+import me.prism3.logger_core.database.DatabaseManager;
+import me.prism3.logger_core.discord.DiscordManager;
+import me.prism3.logger_core.platform.LoggerPlatform;
 import me.prism3.loggervelocity.commands.LoggerProxyCommands;
-import me.prism3.loggervelocity.database.external.External;
-import me.prism3.loggervelocity.database.external.ExternalData;
-import me.prism3.loggervelocity.database.external.ExternalUpdater;
-import me.prism3.loggervelocity.database.sqlite.SQLite;
-import me.prism3.loggervelocity.database.sqlite.SQLiteData;
-import me.prism3.loggervelocity.discord.Discord;
-import me.prism3.loggervelocity.discord.DiscordFile;
-import me.prism3.loggervelocity.events.OnChat;
-import me.prism3.loggervelocity.events.OnLeave;
-import me.prism3.loggervelocity.events.OnLogin;
+import me.prism3.loggervelocity.events.*;
 import me.prism3.loggervelocity.events.oncommands.OnCommand;
-import me.prism3.loggervelocity.events.plugindependent.litebans.OnLiteBanEvents;
+import me.prism3.loggervelocity.managers.LogManager;
 import me.prism3.loggervelocity.serverside.RAM;
 import me.prism3.loggervelocity.serverside.Start;
 import me.prism3.loggervelocity.serverside.Stop;
@@ -33,10 +27,10 @@ import org.bstats.velocity.Metrics;
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
 
-import static me.prism3.loggervelocity.utils.Data.*;
+import static me.prism3.loggervelocity.utils.Data.ramChecker;
 
-@Plugin(id = "logger-velocity", name = "Logger", version = "1.8.0.16", authors = { "prism3 & thelooter & sidna" })
-public class Logger {
+@Plugin(id = "logger-velocity", name = "Logger", version = "1.8.4", authors = { "prism3 & thelooter & sidna" })
+public class Logger implements LoggerPlatform {
 
     private static ProxyServer server;
     private final org.slf4j.Logger logger;
@@ -47,12 +41,9 @@ public class Logger {
 
     private Messages messages;
 
-    private Discord discord;
-    private DiscordFile discordFile;
-
-    private External external;
-
-    private SQLite sqLite;
+    private DiscordManager discordManager;
+    private DatabaseManager databaseManager;
+    private LogManager logManager;
 
     @Inject
     @DataDirectory
@@ -73,13 +64,7 @@ public class Logger {
         instance = this;
 
         this.config = new ConfigManager();
-
         this.messages = new Messages();
-
-        this.discordFile = new DiscordFile();
-
-        this.discord = new Discord();
-        this.discord.run();
 
         this.initializer(new Data());
 
@@ -89,26 +74,27 @@ public class Logger {
         // bStats
         this.metricsFactory.make(this, 12036);
 
+        // Core Database Initialization
+        this.initDatabase();
+
+        // Manager Initialization
+        this.logManager = new LogManager(this);
+
         server.getEventManager().register(this, new OnChat());
         server.getEventManager().register(this, new OnCommand());
         server.getEventManager().register(this, new OnLogin());
         server.getEventManager().register(this, new OnLeave());
+        server.getEventManager().register(this, new OnSwitch());
+        server.getEventManager().register(this, new OnKick());
 
         server.getScheduler().buildTask(this, new RAM()).repeat(ramChecker, TimeUnit.SECONDS)
                 .delay(10, TimeUnit.SECONDS).schedule();
 
         server.getCommandManager().register("loggerproxy", new LoggerProxyCommands());
 
-        this.dataBaseSetup();
-
-        this.loadPluginDependent();
-
         new Start().run();
 
-        // new ASCIIArt().Art();
-
         this.logger.info("Thanks to everyone's contributions that helped made this project possible!");
-
         this.logger.info("Plugin has been enabled");
 
     }
@@ -118,19 +104,62 @@ public class Logger {
 
         new Stop().run();
 
-        if (isExternal && this.external.isConnected())
-            this.external.disconnect();
-
-        if (isSqlite && this.sqLite.isConnected())
-            this.sqLite.disconnect();
-
-        this.discord.disconnect();
+        if (this.discordManager != null)
+            this.discordManager.shutdown();
+        if (this.databaseManager != null)
+            this.databaseManager.shutdown();
 
         this.logger.info("Plugin has been disabled");
     }
 
-    private void initializer(Data data) {
+    public void initDatabase() {
+        if (this.databaseManager != null) {
+            this.databaseManager.shutdown();
+            this.databaseManager = null;
+        }
 
+        if (this.config.getBoolean("Database.Enable")) {
+            DatabaseConfig dbConfig = new DatabaseConfig(
+                    true,
+                    this.config.getString("Database.Type"),
+                    this.config.getString("Database.Host"),
+                    this.config.getInt("Database.Port"),
+                    this.config.getString("Database.Database"),
+                    this.config.getString("Database.Username"),
+                    this.config.getString("Database.Password"),
+                    "logger_",
+                    this.config.getInt("Database.Data-Deletion"));
+            this.databaseManager = new DatabaseManager(this, dbConfig);
+            this.databaseManager.initialize();
+        } else if (this.config.getBoolean("SQLite.Enable")) {
+            DatabaseConfig dbConfig = new DatabaseConfig(
+                    true,
+                    "sqlite",
+                    "localhost",
+                    3306,
+                    "logger",
+                    "root",
+                    "",
+                    "logger_",
+                    this.config.getInt("SQLite.Data-Deletion"));
+            this.databaseManager = new DatabaseManager(this, dbConfig);
+            this.databaseManager.initialize();
+        }
+    }
+
+    public void reload() {
+        this.config.reload();
+        this.initializer(new Data());
+        this.messages.reload();
+
+        if (this.discordManager != null) {
+            this.discordManager.reload();
+        }
+
+        this.initDatabase();
+    }
+
+    private void initializer(Data data) {
         data.initializeDateFormatter();
         data.initializeStrings();
         data.initializeListOfStrings();
@@ -138,44 +167,6 @@ public class Logger {
         data.initializeLongs();
         data.initializeBoolean();
         data.initializePermissionStrings();
-
-    }
-
-    private void dataBaseSetup() {
-
-        if (isExternal) {
-
-            this.external = new External();
-            this.external.connect();
-            final ExternalData externalData = new ExternalData();
-            if (this.external.isConnected()) {
-                ExternalUpdater.updater();
-                externalData.createTable();
-                externalData.emptyTable();
-            }
-        }
-
-        if (isSqlite) {
-
-            this.sqLite = new SQLite();
-            this.sqLite.connect();
-            final SQLiteData sqLiteData = new SQLiteData();
-            if (this.sqLite.isConnected()) {
-                sqLiteData.createTable();
-                sqLiteData.emptyTable();
-            }
-        }
-    }
-
-    private void loadPluginDependent() {
-
-        if (LiteBansUtil.getLiteBansAPI().isPresent()) {
-
-            server.getScheduler().buildTask(this, new OnLiteBanEvents()).delay(5, TimeUnit.SECONDS).schedule();
-
-            this.logger.info("LiteBans Plugin Detected!");
-
-        }
     }
 
     public static Logger getInstance() {
@@ -186,7 +177,12 @@ public class Logger {
         return server;
     }
 
-    public org.slf4j.Logger getLogger() {
+    @Override
+    public java.util.logging.Logger getLogger() {
+        return java.util.logging.Logger.getLogger("Logger");
+    }
+
+    public org.slf4j.Logger getSLF4JLogger() {
         return this.logger;
     }
 
@@ -194,27 +190,47 @@ public class Logger {
         return this.folder;
     }
 
+    @Override
+    public java.io.File getDataFolder() {
+        return this.folder.toFile();
+    }
+
     public ConfigManager getConfig() {
         return this.config;
     }
 
-    public DiscordFile getDiscordFile() {
-        return this.discordFile;
+    public void setDiscordManager(DiscordManager discordManager) {
+        this.discordManager = discordManager;
+        if (this.databaseManager != null) {
+            String serverName = this.config != null ? this.config.getServerName() : "Velocity";
+            boolean isDiscordActive = discordManager != null && discordManager.isEnabled();
+            this.databaseManager.updateServerStatus(serverName, "1.8.4", isDiscordActive);
+        }
     }
 
-    public Discord getDiscord() {
-        return this.discord;
+    public DiscordManager getDiscordManager() {
+        return this.discordManager;
+    }
+
+    public DatabaseManager getDatabaseManager() {
+        return this.databaseManager;
+    }
+
+    public LogManager getLogManager() {
+        return this.logManager;
     }
 
     public Messages getMessages() {
         return this.messages;
     }
 
-    public External getExternal() {
-        return this.external;
+    @Override
+    public void runAsync(Runnable runnable) {
+        server.getScheduler().buildTask(this, runnable).schedule();
     }
 
-    public SQLite getSqLite() {
-        return this.sqLite;
+    @Override
+    public boolean isDebug() {
+        return false;
     }
 }
