@@ -31,7 +31,7 @@ public class OnPlayerChat implements Listener {
 
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             final World world = player.getWorld();
             final String worldName = world.getName();
@@ -93,7 +93,7 @@ public class OnPlayerChat implements Listener {
             }
 
             // Discord Integration
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
 
                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 

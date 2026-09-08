@@ -43,7 +43,7 @@ public class OnPlayerDeath implements Listener {
 
             final Player player = event.getEntity();
 
-            if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             // ******
             // This Part almost gave me brain tumor while figuring out how to make it
@@ -143,7 +143,7 @@ public class OnPlayerDeath implements Listener {
             }
 
             // Discord
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
 
                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 

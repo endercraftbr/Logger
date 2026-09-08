@@ -49,7 +49,7 @@ public class SQLiteData {
                     .prepareStatement("CREATE TABLE IF NOT EXISTS player_commands" +
                             "(server_name TEXT(30), date TIMESTAMP DEFAULT CURRENT_TIMESTAMP PRIMARY KEY, world TEXT(100), player_name TEXT(40),"
                             +
-                            "command TEXT(100), is_staff INTEGER)");
+                            "command TEXT(100), is_staff INTEGER, is_admin_command INTEGER DEFAULT 0)");
 
             playerSignText = plugin.getSqLite().getConnection()
                     .prepareStatement("CREATE TABLE IF NOT EXISTS player_sign_text" +
@@ -362,15 +362,20 @@ public class SQLiteData {
     }
 
     public static void insertPlayerCommands(String serverName, Player player, String command, boolean staff) {
+        insertPlayerCommands(serverName, player, command, staff, false);
+    }
+
+    public static void insertPlayerCommands(String serverName, Player player, String command, boolean staff, boolean isAdminCommand) {
         try {
             final PreparedStatement playerCommands = plugin.getSqLite().getConnection().prepareStatement(
-                    "INSERT INTO player_commands (server_name, date, world, player_name, command, is_staff) VALUES (?,?,?,?,?,?)");
+                    "INSERT INTO player_commands (server_name, date, world, player_name, command, is_staff, is_admin_command) VALUES (?,?,?,?,?,?,?)");
             playerCommands.setString(1, serverName);
             playerCommands.setString(2, dateTimeFormatter.format(ZonedDateTime.now()));
             playerCommands.setString(3, player.getWorld().getName());
             playerCommands.setString(4, player.getName());
             playerCommands.setString(5, command);
             playerCommands.setBoolean(6, staff);
+            playerCommands.setBoolean(7, isAdminCommand);
 
             playerCommands.executeUpdate();
             playerCommands.close();

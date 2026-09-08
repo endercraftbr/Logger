@@ -48,7 +48,7 @@ public class ExternalData {
             stsm.executeUpdate("CREATE TABLE IF NOT EXISTS player_commands "
                     + "(id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT, server_name VARCHAR(30), date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(), world VARCHAR(100),"
                     +
-                    "player_name VARCHAR(100), command VARCHAR(256), is_staff TINYINT)");
+                    "player_name VARCHAR(100), command VARCHAR(256), is_staff TINYINT, is_admin_command TINYINT DEFAULT 0)");
 
             stsm.executeUpdate("CREATE TABLE IF NOT EXISTS player_sign_text "
                     + "(id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT, server_name VARCHAR(30), date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(), world VARCHAR(100),"
@@ -285,16 +285,21 @@ public class ExternalData {
     }
 
     public static void playerCommands(String serverName, Player player, String msg, boolean staff) {
+        playerCommands(serverName, player, msg, staff, false);
+    }
+
+    public static void playerCommands(String serverName, Player player, String msg, boolean staff, boolean isAdminCommand) {
 
         try (Connection connection = plugin.getExternal().getHikari().getConnection();
                 final PreparedStatement playerCommands = connection.prepareStatement("INSERT INTO player_commands" +
-                        " (server_name, world, player_name, command, is_staff) VALUES(?,?,?,?,?)")) {
+                        " (server_name, world, player_name, command, is_staff, is_admin_command) VALUES(?,?,?,?,?,?)")) {
 
             playerCommands.setString(1, serverName);
             playerCommands.setString(2, player.getWorld().getName());
             playerCommands.setString(3, player.getName());
             playerCommands.setString(4, msg);
             playerCommands.setBoolean(5, staff);
+            playerCommands.setBoolean(6, isAdminCommand);
 
             playerCommands.executeUpdate();
 

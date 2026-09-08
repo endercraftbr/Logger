@@ -30,7 +30,7 @@ public class OnPlayerKick implements Listener {
 
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             final String reason = event.getReason();
             final String worldName = player.getWorld().getName();
@@ -93,7 +93,7 @@ public class OnPlayerKick implements Listener {
             }
 
             // Discord
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
 
                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 

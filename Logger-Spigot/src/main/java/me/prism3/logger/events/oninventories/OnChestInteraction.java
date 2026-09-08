@@ -118,7 +118,7 @@ public class OnChestInteraction implements Listener {
                     }
                 }
 
-                if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+                if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
                 UUID playerUUID = player.getUniqueId();
                 String playerName = player.getName();
@@ -180,19 +180,13 @@ public class OnChestInteraction implements Listener {
                 }
 
                 // Discord Integration
-                if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
-                    if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
-
-                        if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Chest-Interaction-Staff")).isEmpty()) {
-
-                            this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Chest-Interaction-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%player%", playerName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)).replace("%chest%", chestName).replace("%items%", Arrays.toString(items)), false);
-
-                        }
-                    } else {
-
+                if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
+                    if (player.hasPermission(Data.loggerLogDiscord)) {
+                        this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Chest-Interaction-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%player%", playerName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)).replace("%chest%", chestName).replace("%items%", Arrays.toString(items)), false);
+                    }
+                } else {
+                    if (player.hasPermission(Data.loggerLogDiscord)) {
                         if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Chest-Interaction")).isEmpty()) {
-
                             this.main.getDiscord().chestInteraction(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Chest-Interaction")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%player%", playerName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)).replace("%chest%", chestName).replace("%items%", Arrays.toString(items)), false);
                         }
                     }

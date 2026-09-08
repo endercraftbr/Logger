@@ -86,19 +86,13 @@ public class OnSuperiorSkyblock implements Listener {
         }
 
         // Discord Integration
-        if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
-            if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
-
-                if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Player-Chat-Staff")).isEmpty()) {
-
-                    this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Player-Chat-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%message%", message), false);
-
-                }
-            } else {
-
+        if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
+                this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Player-Chat-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%message%", message), false);
+            }
+        } else {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
                 if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Player-Chat")).isEmpty()) {
-
                     this.main.getDiscord().playerChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Player-Chat")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%message%", message), false);
                 }
             }

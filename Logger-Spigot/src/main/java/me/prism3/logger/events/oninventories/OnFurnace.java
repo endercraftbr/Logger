@@ -31,7 +31,7 @@ public class OnFurnace implements Listener {
 
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             final String playerName = event.getPlayer().getName();
             final String worldName = player.getWorld().getName();
@@ -96,20 +96,13 @@ public class OnFurnace implements Listener {
             }
 
             // Discord Integration
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
-                if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
-
-                    if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Furnace-Staff")).isEmpty()) {
-
-                        this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Furnace-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%x%", String.valueOf(blockX)).replace("%y%", String.valueOf(blockY)).replace("%z%", String.valueOf(blockZ)).replace("%amount%", String.valueOf(amount)).replace("%item%", String.valueOf(item)), false);
-
-                    }
-
-                } else {
-
+            if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
+                if (player.hasPermission(Data.loggerLogDiscord)) {
+                    this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Furnace-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%x%", String.valueOf(blockX)).replace("%y%", String.valueOf(blockY)).replace("%z%", String.valueOf(blockZ)).replace("%amount%", String.valueOf(amount)).replace("%item%", String.valueOf(item)), false);
+                }
+            } else {
+                if (player.hasPermission(Data.loggerLogDiscord)) {
                     if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Furnace")).isEmpty()) {
-
                         this.main.getDiscord().furnace(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Furnace")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%x%", String.valueOf(blockX)).replace("%y%", String.valueOf(blockY)).replace("%z%", String.valueOf(blockZ)).replace("%amount%", String.valueOf(amount)).replace("%item%", String.valueOf(item)), false);
                     }
                 }

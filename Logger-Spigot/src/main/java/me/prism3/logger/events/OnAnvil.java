@@ -46,7 +46,7 @@ private final Main main = Main.getInstance();
 
             final Player player = (Player) event.getWhoClicked();
 
-            if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             final String playerName = player.getName();
             final Inventory inv = event.getInventory();
@@ -127,8 +127,7 @@ private final Main main = Main.getInstance();
                             }
 
                             // Discord
-                            if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
+                        if (player.hasPermission(Data.loggerLogDiscord)) {
                                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 
                                     if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Anvil-Staff")).isEmpty()) {

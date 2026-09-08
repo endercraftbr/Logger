@@ -3,8 +3,10 @@ package me.prism3.loggervelocity.utils;
 import me.prism3.loggervelocity.Logger;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 public class Data {
 
@@ -26,6 +28,7 @@ public class Data {
     // List<String>
     public static List<String> commandsToBlock;
     public static List<String> commandsToLog;
+    public static List<Pattern> discordCommandIgnorePatterns = Collections.emptyList();
 
     // Integer
     public static int fileDeletion;
@@ -58,8 +61,8 @@ public class Data {
     // Permission String
     public static String loggerStaff;
     public static String loggerReload;
-    public static String loggerExempt;
-    public static String loggerExemptDiscord;
+    public static String loggerLog;
+    public static String loggerLogDiscord;
     public static String loggerStaffLog;
 
     public void initializeDateFormatter() {
@@ -80,6 +83,12 @@ public class Data {
 
         commandsToBlock = this.main.getConfig().getStringList("Player-Commands.Commands-to-Block");
         commandsToLog = this.main.getConfig().getStringList("Player-Commands.Commands-to-Log");
+        final String discordCommandIgnorePath = "Player-Commands.Discord-Commands-to-Ignore";
+        final List<String> configuredDiscordCommandPatterns = this.main.getConfig().get(discordCommandIgnorePath) == null
+                ? Collections.emptyList()
+                : this.main.getConfig().getStringList(discordCommandIgnorePath);
+        discordCommandIgnorePatterns = DiscordCommandFilter.compile(configuredDiscordCommandPatterns,
+                message -> this.main.getLogger().warn(message));
         dbType = this.main.getConfig().getString("Database.Type");
         dbHost = this.main.getConfig().getString("Database.Host");
         dbUserName = this.main.getConfig().getString("Database.Username");
@@ -129,8 +138,8 @@ public class Data {
 
         loggerStaff = "loggerproxy.staff";
         loggerReload = "loggerproxy.reload";
-        loggerExempt = "loggerproxy.exempt";
-        loggerExemptDiscord = "loggerproxy.exempt.discord";
+        loggerLog = "loggerproxy.log";
+        loggerLogDiscord = "loggerproxy.log.discord";
         loggerStaffLog = "loggerproxy.staff.log";
 
     }

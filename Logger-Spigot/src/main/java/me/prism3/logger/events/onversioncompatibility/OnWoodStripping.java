@@ -65,7 +65,7 @@ public class OnWoodStripping implements Listener {
 
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             // If Action is NOT A Right Click, Stop
             if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
@@ -142,19 +142,13 @@ public class OnWoodStripping implements Listener {
             }
 
             // Discord Integration
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
-                if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
-
-                    if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Version-Exceptions.Wood-Stripping-Staff")).isEmpty()) {
-
-                        this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Version-Exceptions.Wood-Stripping-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%logname%", logName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)), false);
-
-                    }
-                } else {
-
+            if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
+                if (player.hasPermission(Data.loggerLogDiscord)) {
+                    this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Version-Exceptions.Wood-Stripping-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%logname%", logName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)), false);
+                }
+            } else {
+                if (player.hasPermission(Data.loggerLogDiscord)) {
                     if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Version-Exceptions.Wood-Stripping")).isEmpty()) {
-
                         this.main.getDiscord().woodStripping(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Version-Exceptions.Wood-Stripping")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%logname%", logName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)), false);
                     }
                 }

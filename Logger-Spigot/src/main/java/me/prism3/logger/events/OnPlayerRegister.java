@@ -36,7 +36,7 @@ public class OnPlayerRegister {
     private void onRegister(Player player) {
 
         // Respect exempt permission - don't log exempt players or Bedrock players
-        if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) {
+        if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) {
             return;
         }
 
@@ -64,10 +64,8 @@ public class OnPlayerRegister {
         }
 
         // Discord Integration
-        if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
+        if (player.hasPermission(Data.loggerLogDiscord)) {
             if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Player-Registration")).isEmpty()) {
-
                 this.main.getDiscord().playerRegistration(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Player-Registration")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%player%", playerName).replace("%date%", dateFormat.format(ZonedDateTime.now())), false);
             }
         }

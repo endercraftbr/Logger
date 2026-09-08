@@ -29,7 +29,7 @@ public class OnCommand implements Listener {
 
             final ProxiedPlayer player = (ProxiedPlayer) event.getSender();
 
-            if (player.hasPermission(Data.loggerExempt)) return;
+            if (!player.hasPermission(Data.loggerLog)) return;
 
             final String playerName = player.getName();
             final String server = player.getServer().getInfo().getName();
@@ -111,7 +111,7 @@ public class OnCommand implements Listener {
             }
 
             // Discord Integration
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
 
                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 

@@ -29,7 +29,7 @@ public class OnSignSpy implements Listener {
 
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt) || player.hasPermission(Data.loggerSpyBypass))
+            if (!player.hasPermission(Data.loggerLog) || player.hasPermission(Data.loggerSpyBypass))
                 return;
 
             final List<String> lines = Arrays.asList(event.getLines());

@@ -39,7 +39,7 @@ public class OnVault implements Listener, Runnable {
 
             for (Player player : Bukkit.getServer().getOnlinePlayers()) {
 
-                if (player.hasPermission(Data.loggerExempt) || Bukkit.getOnlinePlayers().isEmpty() || BedrockChecker.isBedrock(player.getUniqueId())) return;
+                if (!player.hasPermission(Data.loggerLog) || Bukkit.getOnlinePlayers().isEmpty() || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
                 for (Map.Entry<UUID, Double> bal : this.players.entrySet()) {
 
@@ -106,20 +106,13 @@ public class OnVault implements Listener, Runnable {
                         }
 
                         // Discord Integration
-                        if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
-                            if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
-
-                                if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.Vault-Staff")).isEmpty()) {
-
-                                    this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.Vault-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%player%", playerName).replace("%oldbal%", String.valueOf(oldBalance)).replace("%newbal%", String.valueOf(newBalance)), false);
-
-                                }
-
-                            } else {
-
+                        if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
+                            if (player.hasPermission(Data.loggerLogDiscord)) {
+                                this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.Vault-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%player%", playerName).replace("%oldbal%", String.valueOf(oldBalance)).replace("%newbal%", String.valueOf(newBalance)), false);
+                            }
+                        } else {
+                            if (player.hasPermission(Data.loggerLogDiscord)) {
                                 if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.Vault")).isEmpty()) {
-
                                     this.main.getDiscord().vault(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.Vault")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%player%", playerName).replace("%oldbal%", String.valueOf(oldBalance)).replace("%newbal%", String.valueOf(newBalance)), false);
                                 }
                             }

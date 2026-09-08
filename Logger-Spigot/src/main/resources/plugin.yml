@@ -26,12 +26,22 @@ permissions:
       logger.reload: true
       logger.spy: true
       logger.update: true
-  logger.exempt:
-    description: "Prevents the Player from getting logged."
+      logger.log: true
+      logger.log.discord: true
+  logger.log:
+    description: "Enables logging for this player (files + database). OPs and players with this permission are logged."
+    default: op
     children:
-      logger.exempt.discord: true
+      logger.log.discord: true
+  logger.log.discord:
+    description: "Enables Discord logging for this player (requires logger.log)."
+    default: op
+  # DEPRECATED: Use logger.log instead
+  logger.exempt:
+    description: "DEPRECATED: This permission is no longer used. Use 'logger.log' instead (inverted logic)."
+  # DEPRECATED: Use logger.log.discord instead  
   logger.exempt.discord:
-    description: "Prevents the Player from getting discord logged."
+    description: "DEPRECATED: This permission is no longer used. Use 'logger.log.discord' instead (inverted logic)."
   logger.reload:
     description: "Allows to Reload the Plugin."
     default: op
@@ -42,10 +52,11 @@ permissions:
     description: "Ability to see other players and staff's Actions but others can not."
     default: op
   logger.staff.log:
-    description: "Logs Staff Members."
+    description: "Logs Staff Members separately and ensures they are logged."
     default: op
     children:
-      logger.exempt: false
+      logger.log: true
+      logger.log.discord: true
   logger.update:
     description: "Ability to receive Plugin Updates."
     default: op

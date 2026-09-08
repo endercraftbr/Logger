@@ -59,8 +59,8 @@ public class Data {
     // Permission String
     public static String loggerStaff;
     public static String loggerReload;
-    public static String loggerExempt;
-    public static String loggerExemptDiscord;
+    public static String loggerLog;
+    public static String loggerLogDiscord;
     public static String loggerStaffLog;
 
     public void initializeDateFormatter() {
@@ -127,8 +127,8 @@ public class Data {
 
         loggerStaff = "loggerproxy.staff";
         loggerReload = "loggerproxy.reload";
-        loggerExempt = "loggerproxy.exempt";
-        loggerExemptDiscord = "loggerproxy.exempt.discord";
+        loggerLog = "loggerproxy.log";
+        loggerLogDiscord = "loggerproxy.log.discord";
         loggerStaffLog = "loggerproxy.staff.log";
 
     }

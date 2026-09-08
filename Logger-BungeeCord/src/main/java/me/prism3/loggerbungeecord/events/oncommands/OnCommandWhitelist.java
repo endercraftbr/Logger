@@ -93,7 +93,7 @@ public class OnCommandWhitelist implements Listener {
                     }
 
                     // Discord Integration
-                    if (!player.hasPermission(Data.loggerExemptDiscord)) {
+                    if (player.hasPermission(Data.loggerLogDiscord)) {
 
                         if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 

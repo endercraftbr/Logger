@@ -27,7 +27,7 @@ public class OnChat implements Listener {
 
             final ProxiedPlayer player = (ProxiedPlayer) event.getSender();
 
-            if (player.hasPermission(Data.loggerExempt)) return;
+            if (!player.hasPermission(Data.loggerLog)) return;
 
             final String server = player.getServer().getInfo().getName();
             final String message = event.getMessage().replace("\\", "\\\\");
@@ -87,7 +87,7 @@ public class OnChat implements Listener {
             }
 
             // Discord Integration
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
 
                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 

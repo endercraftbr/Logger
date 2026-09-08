@@ -3,6 +3,7 @@ package me.prism3.loggervelocity.utils.config;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.yaml.snakeyaml.DumperOptions;
+import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
 import org.yaml.snakeyaml.representer.Representer;
@@ -16,17 +17,19 @@ import java.util.Map;
 public class YamlConfiguration extends ConfigurationProvider {
 
     private final ThreadLocal<Yaml> yaml = ThreadLocal.withInitial(() -> {
-        Representer representer = new Representer()
+        DumperOptions dumperOptions = new DumperOptions();
+        dumperOptions.setDefaultFlowStyle( DumperOptions.FlowStyle.BLOCK );
+        
+        Representer representer = new Representer(dumperOptions)
         {
             {
                 representers.put( Configuration.class, data -> represent( ( (Configuration) data ).self ));
             }
         };
 
-        DumperOptions options = new DumperOptions();
-        options.setDefaultFlowStyle( DumperOptions.FlowStyle.BLOCK );
+        LoaderOptions loaderOptions = new LoaderOptions();
 
-        return new Yaml( new Constructor(), representer, options );
+        return new Yaml( new Constructor(loaderOptions), representer, dumperOptions );
     });
 
     @Override

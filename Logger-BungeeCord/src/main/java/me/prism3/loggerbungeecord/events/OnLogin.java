@@ -28,7 +28,7 @@ public class OnLogin implements Listener {
 
             final ProxiedPlayer player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt)) return;
+            if (!player.hasPermission(Data.loggerLog)) return;
 
             final String playerName = player.getName();
             InetSocketAddress playerIP = (InetSocketAddress) event.getPlayer().getSocketAddress();
@@ -90,7 +90,7 @@ public class OnLogin implements Listener {
             }
 
             // Discord Integration
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
 
                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 

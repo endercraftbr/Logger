@@ -34,7 +34,7 @@ public class OnPrimedTNT implements Listener {
 
             final Player player = (Player) ((TNTPrimed) event.getEntity()).getSource();
 
-            if (player == null || player.hasPermission(loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (player == null || !player.hasPermission(loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             final String playerName = player.getName();
             final UUID playerUUID = player.getUniqueId();
@@ -99,19 +99,13 @@ public class OnPrimedTNT implements Listener {
             }
 
             // Discord Integration
-            if (!player.hasPermission(loggerExemptDiscord)) {
-
-                if (isStaffEnabled && player.hasPermission(loggerStaffLog)) {
-
-                    if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Primed-TNT-Staff")).isEmpty()) {
-
-                        this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Primed-TNT-Staff")).replace("%time%", dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)).replace("%uuid%", playerUUID.toString()), false);
-
-                    }
-                } else {
-
+            if (isStaffEnabled && player.hasPermission(loggerStaffLog)) {
+                if (player.hasPermission(loggerLogDiscord)) {
+                    this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Primed-TNT-Staff")).replace("%time%", dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)).replace("%uuid%", playerUUID.toString()), false);
+                }
+            } else {
+                if (player.hasPermission(loggerLogDiscord)) {
                     if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Primed-TNT")).isEmpty()) {
-
                         this.main.getDiscord().primedTNT(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Primed-TNT")).replace("%time%", dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)).replace("%uuid%", playerUUID.toString()), false);
                     }
                 }

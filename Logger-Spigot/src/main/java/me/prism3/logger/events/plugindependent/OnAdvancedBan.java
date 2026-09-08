@@ -96,24 +96,19 @@ public class OnAdvancedBan implements Listener {
 
             // Discord Integration
             if (player == null) { // This is essential when performed by the console
-
                 if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.AdvancedBan")).isEmpty()) {
-
                     this.main.getDiscord().advancedBan(Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.AdvancedBan")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%executor%", executor).replace("%executed_on%", executed_on).replace("%reason%", reason).replace("%expiration%", String.valueOf(expirationDate)).replace("%type%", type), false);
                 }
-            } else if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
+            } else {
                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
-
-                    if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.AdvancedBan")).isEmpty()) {
-
+                    if (player.hasPermission(Data.loggerLogDiscord)) {
                         this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.AdvancedBan")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%executor%", executor).replace("%executed_on%", executed_on).replace("%reason%", reason).replace("%expiration%", String.valueOf(expirationDate)).replace("%type%", type), false);
-
                     }
                 } else {
-                    if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.AdvancedBan")).isEmpty()) {
-
-                        this.main.getDiscord().advancedBan(Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.AdvancedBan")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%executor%", executor).replace("%executed_on%", executed_on).replace("%reason%", reason).replace("%expiration%", String.valueOf(expirationDate)).replace("%type%", type), false);
+                    if (player.hasPermission(Data.loggerLogDiscord)) {
+                        if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.AdvancedBan")).isEmpty()) {
+                            this.main.getDiscord().advancedBan(Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Extras.AdvancedBan")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%executor%", executor).replace("%executed_on%", executed_on).replace("%reason%", reason).replace("%expiration%", String.valueOf(expirationDate)).replace("%type%", type), false);
+                        }
                     }
                 }
             }

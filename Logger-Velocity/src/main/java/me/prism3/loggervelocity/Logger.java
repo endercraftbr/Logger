@@ -36,13 +36,13 @@ import java.util.concurrent.TimeUnit;
 import static me.prism3.loggervelocity.utils.Data.*;
 
 @Plugin(id = "logger-velocity", name = "Logger", version = "1.8.0.16", authors = { "prism3 & thelooter & sidna" })
-public class Main {
+public class Logger {
 
     private static ProxyServer server;
     private final org.slf4j.Logger logger;
     private final Metrics.Factory metricsFactory;
 
-    private static Main instance;
+    private static Logger instance;
     private ConfigManager config;
 
     private Messages messages;
@@ -59,9 +59,9 @@ public class Main {
     private Path folder;
 
     @Inject
-    public Main(ProxyServer server, org.slf4j.Logger logger, Metrics.Factory metricsFactory) {
+    public Logger(ProxyServer server, org.slf4j.Logger logger, Metrics.Factory metricsFactory) {
 
-        Main.server = server;
+        Logger.server = server;
         this.logger = logger;
         this.metricsFactory = metricsFactory;
 
@@ -178,7 +178,7 @@ public class Main {
         }
     }
 
-    public static Main getInstance() {
+    public static Logger getInstance() {
         return instance;
     }
 

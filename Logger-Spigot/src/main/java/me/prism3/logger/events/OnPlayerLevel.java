@@ -30,7 +30,7 @@ public class OnPlayerLevel implements Listener {
 
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             final String playerName = player.getName();
             final int logAbove = Data.abovePlayerLevel;
@@ -91,8 +91,7 @@ public class OnPlayerLevel implements Listener {
                 }
 
                 // Discord
-                if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
+            if (player.hasPermission(Data.loggerLogDiscord)) {
                     if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 
                         if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Player-Level-Staff")).isEmpty()) {

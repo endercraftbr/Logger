@@ -110,7 +110,7 @@ public class OnLiteBanEvents implements Listener, Runnable {
                                 .replace("%type%", entryType)
                                 .replace("%silent%", String.valueOf(isSilent)), false);
                     }
-                } else if (!player.hasPermission(Data.loggerExemptDiscord)) {
+                } else if (player.hasPermission(Data.loggerLogDiscord)) {
                     if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
                         if (!main.getMessages().get().getString("Discord.Extras.LiteBans").isEmpty()) {
                             main.getDiscord().staffChat(player, main.getMessages().get().getString("Discord.Extras.LiteBans")

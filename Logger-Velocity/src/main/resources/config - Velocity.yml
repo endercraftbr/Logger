@@ -64,6 +64,9 @@ Player-Commands:
     - login
     - register
     - msg
+  # Regex patterns matched against the complete command without the leading '/'.
+  # Matching commands are still logged to files and databases, but not sent to Discord.
+  Discord-Commands-to-Ignore: []
 
 # Enable to show player's IPs
 Player-Login:

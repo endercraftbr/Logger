@@ -76,6 +76,65 @@ Player-Commands:
     - /login
     - /changepassword
     - /register
+Player-Commands-Admin:
+  Enable: true
+  Commands-to-Monitor:
+    - /op
+    - /deop
+    - /gamemode
+    - /ignoreclaims
+    - /gm
+    - /nlogin
+    - /iphistory
+    - /antivpn
+    - /luckperms
+    - /luckperms:lp
+    - /lpv
+    - /co
+    - /coreprotect
+    - /irp
+    - /stp
+    - /tp
+    - /tphere
+    - /stphere
+    - /tp2p
+    - /pl
+    - /plugins
+    - /bukkit
+    - /ver
+    - /bukkit:ver
+    - /openinv
+    - /openender
+    - /openechest
+    - /lp
+    - /pex
+    - /permissions
+    - /minecraft:gamemode
+    - /bukkit:gamemode
+    - /essentials:gamemode
+    - /gms
+    - /gmc
+    - /gma
+    - /gmsp
+    - /stop
+    - /reload
+    - /rl
+    - /v
+    - /pv
+    - /sv
+    - /send
+    - /npc
+    - /citizens
+    - /it
+    - /itemtag
+    - /ie
+    - /itemedit
+    - /crate
+    - /pcrate
+    - /phoenixcrates
+    - /pcrates
+    - /gamerule
+    - /minecraft:gamerule
 Player-Join:
   Player-IP: false
 Player-Level:

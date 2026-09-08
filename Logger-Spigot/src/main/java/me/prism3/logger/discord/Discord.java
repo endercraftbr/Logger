@@ -17,6 +17,7 @@ public class Discord {
     private TextChannel staffChannel;
     private TextChannel playerChatChannel;
     private TextChannel playerCommandsChannel;
+    private TextChannel playerCommandsAdminChannel;
     private TextChannel playerSignTextChannel;
     private TextChannel playerJoinChannel;
     private TextChannel playerLeaveChannel;
@@ -84,6 +85,8 @@ public class Discord {
             final String playerChatChannelID = this.main.getDiscordFile().get().getString("Discord.Player-Chat.Channel-ID");
 
             final String playerCommandsChannelID = this.main.getDiscordFile().get().getString("Discord.Player-Commands.Channel-ID");
+
+            final String playerCommandsAdminChannelID = this.main.getDiscordFile().get().getString("Discord.Player-Commands-Admin.Channel-ID");
 
             final String playerSignTextChannelID = this.main.getDiscordFile().get().getString("Discord.Player-Sign-Text.Channel-ID");
 
@@ -181,6 +184,12 @@ public class Discord {
                 if (this.isValid(playerCommandsChannelID, "Log-Player.Commands")) {
 
                     this.playerCommandsChannel = this.jda.getTextChannelById(playerCommandsChannelID);
+
+                }
+
+                if (this.isValid(playerCommandsAdminChannelID, "Player-Commands-Admin.Enable")) {
+
+                    this.playerCommandsAdminChannel = this.jda.getTextChannelById(playerCommandsAdminChannelID);
 
                 }
 
@@ -438,6 +447,11 @@ public class Discord {
     public void playerCommand(Player player, String content, boolean contentInAuthorLine) {
 
         this.discordUtil(player, content, contentInAuthorLine, this.playerCommandsChannel);
+    }
+
+    public void adminCommand(Player player, String content, boolean contentInAuthorLine) {
+
+        this.discordUtil(player, content, contentInAuthorLine, this.playerCommandsAdminChannel);
     }
 
     public void console(String content, boolean contentInAuthorLine) {

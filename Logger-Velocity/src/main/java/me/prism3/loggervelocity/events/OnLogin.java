@@ -27,7 +27,7 @@ public class OnLogin {
 
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(loggerExempt)) return;
+            if (!player.hasPermission(loggerLog)) return;
 
             final String playerName = player.getUsername();
             InetSocketAddress playerIP = player.getRemoteAddress();
@@ -89,7 +89,7 @@ public class OnLogin {
             }
 
             // Discord
-            if (!player.hasPermission(loggerExemptDiscord)) {
+            if (player.hasPermission(loggerLogDiscord)) {
 
                 if (isStaffEnabled && player.hasPermission(loggerStaffLog)) {
 

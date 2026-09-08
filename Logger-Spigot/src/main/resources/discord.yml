@@ -11,6 +11,8 @@ Discord:
     Channel-ID: 'CHANNEL_ID'
   Player-Commands:
     Channel-ID: 'CHANNEL_ID'
+  Player-Commands-Admin:
+    Channel-ID: 'CHANNEL_ID'
   Player-Sign-Text:
     Channel-ID: 'CHANNEL_ID'
   Player-Join:

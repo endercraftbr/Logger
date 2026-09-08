@@ -21,6 +21,7 @@ public class FileHandler {
     // Player Side
     private static File chatLogFolder;
     private static File commandLogFolder;
+    private static File adminCommandsLogFolder;
     private static File signLogFolder;
     private static File playerJoinLogFolder;
     private static File playerLeaveLogFolder;
@@ -72,6 +73,7 @@ public class FileHandler {
     // Player Side
     private static File chatLogFile;
     private static File commandLogFile;
+    private static File adminCommandsLogFile;
     private static File signLogFile;
     private static File playerJoinLogFile;
     private static File playerLeaveLogFile;
@@ -139,6 +141,9 @@ public class FileHandler {
 
         commandLogFolder = new File(logsFolder, "Player Commands");
         commandLogFile = new File(commandLogFolder, filenameDateFormat.format(date) + ".log");
+
+        adminCommandsLogFolder = new File(logsFolder, "Player Admin Commands");
+        adminCommandsLogFile = new File(adminCommandsLogFolder, filenameDateFormat.format(date) + ".log");
 
         signLogFolder = new File(logsFolder, "Player Sign Text");
         signLogFile = new File(signLogFolder, filenameDateFormat.format(date) + ".log");
@@ -268,6 +273,8 @@ public class FileHandler {
 
             commandLogFolder.mkdir();
 
+            if (Data.isAdminCommandsEnabled) adminCommandsLogFolder.mkdir();
+
             signLogFolder.mkdir();
 
             playerJoinLogFolder.mkdir();
@@ -358,6 +365,8 @@ public class FileHandler {
 
             commandLogFile.createNewFile();
 
+            if (Data.isAdminCommandsEnabled) adminCommandsLogFile.createNewFile();
+
             signLogFile.createNewFile();
 
             playerJoinLogFile.createNewFile();
@@ -441,6 +450,8 @@ public class FileHandler {
     public static File getChatLogFile() { return chatLogFile; }
 
     public static File getCommandLogFile() { return commandLogFile; }
+
+    public static File getAdminCommandsLogFile() { return adminCommandsLogFile; }
 
     public static File getSignLogFile() { return signLogFile; }
 

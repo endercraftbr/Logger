@@ -6,6 +6,7 @@ import com.velocitypowered.api.proxy.Player;
 import me.prism3.loggervelocity.Logger;
 import me.prism3.loggervelocity.database.external.ExternalData;
 import me.prism3.loggervelocity.database.sqlite.SQLiteData;
+import me.prism3.loggervelocity.utils.DiscordCommandFilter;
 import me.prism3.loggervelocity.utils.FileHandler;
 
 import java.io.BufferedWriter;
@@ -26,9 +27,11 @@ public class OnCommandWhitelist {
         final Player player = (Player) event.getCommandSource();
 
         final String playerName = player.getUsername();
-        final String command = event.getCommand().replace("\\", "\\\\");
+        final String rawCommand = event.getCommand();
+        final String command = rawCommand.replace("\\", "\\\\");
         final String server = player.getCurrentServer().get().getServerInfo().getName();
         final List<String> commandParts = Arrays.asList(command.split("\\s+"));
+        final boolean ignoreDiscord = DiscordCommandFilter.matchesAny(discordCommandIgnorePatterns, rawCommand);
 
         for (String m : commandsToLog) {
 
@@ -39,7 +42,7 @@ public class OnCommandWhitelist {
 
                     if (isStaffEnabled && player.hasPermission(loggerStaffLog)) {
 
-                        if (!main.getMessages().getString("Discord.Player-Commands-Staff").isEmpty()) {
+                        if (!ignoreDiscord && !main.getMessages().getString("Discord.Player-Commands-Staff").isEmpty()) {
 
                             main.getDiscord().staffChat(player, main.getMessages().getString("Discord.Player-Commands-Staff").replace("%time%", dateTimeFormatter.format(ZonedDateTime.now())).replace("%server%", server).replace("%command%", command), false);
 
@@ -87,7 +90,7 @@ public class OnCommandWhitelist {
                 }
 
                 // Discord
-                if (!player.hasPermission(loggerExemptDiscord)) {
+                if (!ignoreDiscord && player.hasPermission(loggerLogDiscord)) {
 
                     if (isStaffEnabled && player.hasPermission(loggerStaffLog)) {
 

@@ -35,6 +35,7 @@ public class Data {
     public static List<String> commandsToBlock;
     public static List<String> commandsToLog;
     public static List<String> consoleCommandsToBlock;
+    public static List<String> adminCommandsToMonitor;
 
     // Integer
     public static int resource_ID;
@@ -66,10 +67,11 @@ public class Data {
     public static boolean isConsoleCommands;
     public static boolean isRegistration;
     public static boolean isPlayerDeathBackup;
+    public static boolean isAdminCommandsEnabled;
 
     // Permission String
-    public static String loggerExempt;
-    public static String loggerExemptDiscord;
+    public static String loggerLog;
+    public static String loggerLogDiscord;
     public static String loggerStaff;
     public static String loggerStaffLog;
     public static String loggerUpdate;
@@ -118,6 +120,7 @@ public class Data {
         commandsToBlock = main.getConfig().getStringList("Player-Commands.Commands-to-Block");
         commandsToLog = main.getConfig().getStringList("Player-Commands.Commands-to-Log");
         consoleCommandsToBlock = main.getConfig().getStringList("Console-Commands.Commands-to-Block");
+        adminCommandsToMonitor = main.getConfig().getStringList("Player-Commands-Admin.Commands-to-Monitor");
     }
 
     private static void initializeIntegers() {
@@ -156,12 +159,13 @@ public class Data {
         isConsoleCommands = main.getConfig().getBoolean("Console-Commands.Blacklist-Commands");
         isRegistration = main.getConfig().getBoolean("Log-Player.Registration");
         isPlayerDeathBackup = main.getConfig().getBoolean("Player-Death-Backup.Enabled");
+        isAdminCommandsEnabled = main.getConfig().getBoolean("Player-Commands-Admin.Enable");
     }
 
     private static void initializePermissionStrings() {
 
-        loggerExempt = "logger.exempt";
-        loggerExemptDiscord = "logger.exempt.discord";
+        loggerLog = "logger.log";
+        loggerLogDiscord = "logger.log.discord";
         loggerStaff = "logger.staff";
         loggerStaffLog = "logger.staff.log";
         loggerSpyBypass = "logger.spy.bypass";

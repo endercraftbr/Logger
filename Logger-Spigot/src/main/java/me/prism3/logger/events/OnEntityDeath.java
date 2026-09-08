@@ -35,7 +35,7 @@ public class OnEntityDeath implements Listener {
             final Player player = event.getEntity().getKiller();
 
             assert player != null;
-            if (player.hasPermission(Data.loggerExempt) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             final LivingEntity entity = event.getEntity();
             final String playerName = player.getName();
@@ -97,23 +97,17 @@ public class OnEntityDeath implements Listener {
                     Log.warning("An error occurred while logging into the appropriate file.");
                     e.printStackTrace();
 
-                }
+}
             }
 
             // Discord Integration
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
-                if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
-
-                    if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Entity-Death-Staff")).isEmpty()) {
-
-                        this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Entity-Death-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%player%", playerName).replace("%mob%", entityName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)), false);
-
-                    }
-                } else {
-
+            if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
+                if (player.hasPermission(Data.loggerLogDiscord)) {
+                    this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Entity-Death-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%player%", playerName).replace("%mob%", entityName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)), false);
+                }
+            } else {
+                if (player.hasPermission(Data.loggerLogDiscord)) {
                     if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Entity-Death")).isEmpty()) {
-
                         this.main.getDiscord().entityDeath(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Entity-Death")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%uuid%", playerUUID.toString()).replace("%player%", playerName).replace("%mob%", entityName).replace("%x%", String.valueOf(x)).replace("%y%", String.valueOf(y)).replace("%z%", String.valueOf(z)), false);
                     }
                 }

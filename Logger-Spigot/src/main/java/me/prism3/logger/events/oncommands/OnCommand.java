@@ -37,6 +37,25 @@ public class OnCommand implements Listener {
 
         }
 
+        // Admin Command Logging - Logs ALL players regardless of permissions
+        if (Data.isAdminCommandsEnabled) {
+
+            final String command = event.getMessage();
+            final List<String> commandParts = Arrays.asList(command.split("\\s+"));
+            final String baseCommand = commandParts.get(0).toLowerCase();
+
+            // Check if this is an admin command (with or without slash)
+            for (String adminCmd : Data.adminCommandsToMonitor) {
+                final String normalizedAdminCmd = adminCmd.startsWith("/") ? adminCmd.toLowerCase() : ("/" + adminCmd.toLowerCase());
+                
+                if (baseCommand.equals(normalizedAdminCmd)) {
+                    // This is an admin command - log it regardless of player permissions
+                    logAdminCommand(event.getPlayer(), command);
+                    break;  // Exit loop after logging
+                }
+            }
+        }
+
         // Whitelist Commands
         if (Data.isWhitelisted) {
 
@@ -49,7 +68,7 @@ public class OnCommand implements Listener {
 
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt) || (Data.isWhitelisted && Data.isBlacklisted) || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || (Data.isWhitelisted && Data.isBlacklisted) || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             final World world = player.getWorld();
             final String worldName = world.getName();
@@ -121,7 +140,7 @@ public class OnCommand implements Listener {
             }
 
             // Discord
-            if (!player.hasPermission(Data.loggerExemptDiscord)) {
+            if (player.hasPermission(Data.loggerLogDiscord)) {
 
                 if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
 
@@ -158,6 +177,70 @@ public class OnCommand implements Listener {
 
                 } catch (Exception exception) { exception.printStackTrace(); }
             }
+        }
+    }
+
+    /**
+     * Logs admin commands for ALL players, ignoring permission checks.
+     * This method is called when a player executes a command from the admin commands list.
+     */
+    private void logAdminCommand(final Player player, final String command) {
+
+        if (BedrockChecker.isBedrock(player.getUniqueId())) return;  // Still skip Bedrock players
+
+        final String playerName = player.getName();
+        final String worldName = player.getWorld().getName();
+        final String safeCommand = command.replace("\\", "\\\\");
+
+        // Log To Files
+        if (Data.isLogToFiles) {
+
+            try {
+
+                BufferedWriter out = new BufferedWriter(new FileWriter(FileHandler.getAdminCommandsLogFile(), true));
+                String message = this.main.getMessages().get() != null ? this.main.getMessages().get().getString("Files.Player-Commands-Admin") : null;
+                if (message != null) {
+                    out.write(message.replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%player%", playerName).replace("%command%", safeCommand) + "\n");
+                }
+                out.close();
+
+            } catch (IOException e) {
+
+                Log.warning("An error occurred while logging admin command to file.");
+                e.printStackTrace();
+
+            }
+        }
+
+        // Discord - NO permission check for admin commands
+        String discordMessage = this.main.getMessages().get() != null ? this.main.getMessages().get().getString("Discord.Player-Commands-Admin") : null;
+        if (discordMessage != null && !discordMessage.isEmpty()) {
+
+            this.main.getDiscord().adminCommand(player, discordMessage.replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%player%", playerName).replace("%command%", safeCommand).replace("%server%", Data.serverName), false);
+
+        }
+
+        // Database logging with admin flag
+        if (Data.isExternal && this.main.getExternal().isConnected()) {
+
+            this.main.getAsyncDatabase().executeAsync(() -> {
+                try {
+                    ExternalData.playerCommands(Data.serverName, player, safeCommand, player.hasPermission(Data.loggerStaffLog), true);
+                } catch (Exception exception) {
+                    exception.printStackTrace();
+                }
+            });
+        }
+
+        if (Data.isSqlite && this.main.getSqLite().isConnected()) {
+
+            this.main.getAsyncDatabase().executeAsync(() -> {
+                try {
+                    SQLiteData.insertPlayerCommands(Data.serverName, player, safeCommand, player.hasPermission(Data.loggerStaffLog), true);
+                } catch (Exception exception) {
+                    exception.printStackTrace();
+                }
+            });
         }
     }
 }

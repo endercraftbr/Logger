@@ -33,7 +33,7 @@ public class OnGameMode implements Listener {
             final String gameMode = Data.gameModeConf;
             final Player player = event.getPlayer();
 
-            if (player.hasPermission(Data.loggerExempt) || gameMode.isEmpty() || BedrockChecker.isBedrock(player.getUniqueId())) return;
+            if (!player.hasPermission(Data.loggerLog) || gameMode.isEmpty() || BedrockChecker.isBedrock(player.getUniqueId())) return;
 
             if (event.getNewGameMode() == GameMode.valueOf(gameMode.toUpperCase())) {
 
@@ -96,19 +96,13 @@ public class OnGameMode implements Listener {
                 }
 
                 // Discord Integration
-                if (!player.hasPermission(Data.loggerExemptDiscord)) {
-
-                    if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
-
-                        if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Game-Mode-Staff")).isEmpty()) {
-
-                            this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Game-Mode-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%game-mode%", gameMode), false);
-
-                        }
-                    } else {
-
+                if (Data.isStaffEnabled && player.hasPermission(Data.loggerStaffLog)) {
+                    if (player.hasPermission(Data.loggerLogDiscord)) {
+                        this.main.getDiscord().staffChat(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Game-Mode-Staff")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%game-mode%", gameMode), false);
+                    }
+                } else {
+                    if (player.hasPermission(Data.loggerLogDiscord)) {
                         if (!Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Game-Mode")).isEmpty()) {
-
                             this.main.getDiscord().gameMode(player, Objects.requireNonNull(this.main.getMessages().get().getString("Discord.Game-Mode")).replace("%time%", Data.dateTimeFormatter.format(ZonedDateTime.now())).replace("%world%", worldName).replace("%game-mode%", gameMode), false);
                         }
                     }

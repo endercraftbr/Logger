@@ -33,7 +33,7 @@ public class OnReload implements Listener {
 
                 final ProxiedPlayer player = (ProxiedPlayer) event.getSender();
 
-                if (player.hasPermission(loggerExempt)) return;
+                if (!player.hasPermission(loggerLog)) return;
 
                 final String playerName = player.getName();
                 final String server = player.getServer().getInfo().getName();
@@ -93,7 +93,7 @@ public class OnReload implements Listener {
                 }
 
                 // Discord Integration
-                if (!player.hasPermission(loggerExemptDiscord)) {
+                if (player.hasPermission(loggerLogDiscord)) {
 
                     if (isStaffEnabled && player.hasPermission(loggerStaffLog)) {
 
