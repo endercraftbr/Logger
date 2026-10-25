@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
 
 import static me.prism3.loggervelocity.utils.Data.ramChecker;
 
-@Plugin(id = "logger-velocity", name = "Logger", version = "1.8.4", authors = { "prism3 & thelooter & sidna" })
+@Plugin(id = "logger-velocity", name = "Logger", version = "1.8.5", authors = { "prism3 & thelooter & sidna" })
 public class Logger implements LoggerPlatform {
 
     private static ProxyServer server;
@@ -92,6 +92,15 @@ public class Logger implements LoggerPlatform {
 
         server.getCommandManager().register("loggerproxy", new LoggerProxyCommands());
 
+        // Periodic server status synchronization for Web Panel
+        server.getScheduler().buildTask(this, () -> {
+            if (this.databaseManager != null) {
+                String sName = this.config != null ? this.config.getServerName() : "Velocity";
+                boolean isDiscordActive = this.discordManager != null && this.discordManager.isEnabled();
+                this.databaseManager.updateServerStatus(sName, getVersion(), isDiscordActive);
+            }
+        }).repeat(60, TimeUnit.SECONDS).delay(60, TimeUnit.SECONDS).schedule();
+
         new Start().run();
 
         this.logger.info("Thanks to everyone's contributions that helped made this project possible!");
@@ -106,8 +115,11 @@ public class Logger implements LoggerPlatform {
 
         if (this.discordManager != null)
             this.discordManager.shutdown();
-        if (this.databaseManager != null)
+        if (this.databaseManager != null) {
+            String sName = this.config != null ? this.config.getServerName() : "Velocity";
+            this.databaseManager.markServerOffline(sName, getVersion());
             this.databaseManager.shutdown();
+        }
 
         this.logger.info("Plugin has been disabled");
     }
@@ -116,6 +128,11 @@ public class Logger implements LoggerPlatform {
         if (this.databaseManager != null) {
             this.databaseManager.shutdown();
             this.databaseManager = null;
+        }
+
+        String tablePrefix = this.config.getString("Database.Table-Prefix");
+        if (tablePrefix == null || tablePrefix.trim().isEmpty()) {
+            tablePrefix = "logger_";
         }
 
         if (this.config.getBoolean("Database.Enable")) {
@@ -127,7 +144,7 @@ public class Logger implements LoggerPlatform {
                     this.config.getString("Database.Database"),
                     this.config.getString("Database.Username"),
                     this.config.getString("Database.Password"),
-                    "logger_",
+                    tablePrefix,
                     this.config.getInt("Database.Data-Deletion"));
             this.databaseManager = new DatabaseManager(this, dbConfig);
             this.databaseManager.initialize();
@@ -140,7 +157,7 @@ public class Logger implements LoggerPlatform {
                     "logger",
                     "root",
                     "",
-                    "logger_",
+                    tablePrefix,
                     this.config.getInt("SQLite.Data-Deletion"));
             this.databaseManager = new DatabaseManager(this, dbConfig);
             this.databaseManager.initialize();
@@ -195,6 +212,15 @@ public class Logger implements LoggerPlatform {
         return this.folder.toFile();
     }
 
+    public String getVersion() {
+        if (server != null) {
+            return server.getPluginManager().getPlugin("logger-velocity")
+                    .flatMap(c -> c.getDescription().getVersion())
+                    .orElse("1.8.4.2");
+        }
+        return "1.8.4.2";
+    }
+
     public ConfigManager getConfig() {
         return this.config;
     }
@@ -204,7 +230,7 @@ public class Logger implements LoggerPlatform {
         if (this.databaseManager != null) {
             String serverName = this.config != null ? this.config.getServerName() : "Velocity";
             boolean isDiscordActive = discordManager != null && discordManager.isEnabled();
-            this.databaseManager.updateServerStatus(serverName, "1.8.4", isDiscordActive);
+            this.databaseManager.updateServerStatus(serverName, getVersion(), isDiscordActive);
         }
     }
 

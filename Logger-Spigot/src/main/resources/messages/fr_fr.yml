@@ -71,6 +71,8 @@ File:
     Piglin-Barter: "[%world%] Le Joueur <%player%> a troqué avec un Piglin à X= %x%, Y= %y%, Z= %z% (Donné: %input% -> Reçu: %output%)"
     Respawn-Anchor-Staff: "[%world%] Le Staff <%player%> a %action% une ancre de réapparition à X= %x%, Y= %y%, Z= %z% (Charges: %charges%)"
     Respawn-Anchor: "[%world%] Le Joueur <%player%> a %action% une ancre de réapparition à X= %x%, Y= %y%, Z= %z% (Charges: %charges%)"
+    Horse-Interaction-Staff: "[%world%] [%uuid%] Le Staff <%player%> a %action% un %horse_type% ('%horse_name%') à X= %x%, Y= %y%, Z= %z% (Propriétaire: %owner%, Apprivoisé: %tamed%, Selle: %saddle%, Armure: %armor%)"
+    Horse-Interaction: "[%world%] [%uuid%] Le Joueur <%player%> a %action% un %horse_type% ('%horse_name%') à X= %x%, Y= %y%, Z= %z% (Propriétaire: %owner%, Apprivoisé: %tamed%, Selle: %saddle%, Armure: %armor%)"
     Crafter-Craft-Staff: "[%world%] Un Fabricateur (Crafter) à X= %x%, Y= %y%, Z= %z% a fabriqué %item%"
     Crafter-Craft: "[%world%] Un Fabricateur (Crafter) à X= %x%, Y= %y%, Z= %z% a fabriqué %item%"
     Sculk-Shrieker-Staff: "[%world%] Le Staff <%player%> a déclenché un Hurleur Sculk à X= %x%, Y= %y%, Z= %z% (Niveau d'alerte: %level%)"
@@ -92,6 +94,7 @@ File:
     Command-Block: "Commande exécutée par un Bloc de Commande : %command%"
     Manual-Log: "Journal manuel enregistré : %log%"
     Player-Count: "Le nombre de joueurs en ligne a atteint l'objectif défini."
+    Whitelist: "%executor% a exécuté la whitelist %action% sur %target%"
 
 Discord:
   Player:
@@ -125,10 +128,10 @@ Discord:
     Bucket-Empty: "**[%world%]** A vidé **%bucket%** à X= **%x%**, Y= **%y%**, Z= **%z%**"
     Anvil-Interaction-Staff: "**[%world%]** A renommé un objet en **%renamed%**"
     Anvil-Interaction: "**[%world%]** A renommé un objet en **%renamed%**"
-    Item-Pickup-Staff: "**[%world%]** A ramassé **%amount%x %item%** à X= **%x%**, Y= **%y%**, Z= **%z%**"
-    Item-Pickup: "**[%world%]** A ramassé **%amount%x %item%** à X= **%x%**, Y= **%y%**, Z= **%z%**"
-    Item-Drop-Staff: "**[%world%]** A jeté **%amount%x %item%** à X= **%x%**, Y= **%y%**, Z= **%z%** (Enchantements: **%enchants%**)"
-    Item-Drop: "**[%world%]** A jeté **%amount%x %item%** à X= **%x%**, Y= **%y%**, Z= **%z%** (Enchantements: **%enchants%**)"
+    Item-Pickup-Staff: "**[%world%]** Le Staff **%player%** a ramassé **%amount%x %item%** à X= **%x%**, Y= **%y%**, Z= **%z%**"
+    Item-Pickup: "**[%world%]** Le Joueur **%player%** a ramassé **%amount%x %item%** à X= **%x%**, Y= **%y%**, Z= **%z%**"
+    Item-Drop-Staff: "**[%world%]** Le Staff **%player%** a jeté **%amount%x %item%** à X= **%x%**, Y= **%y%**, Z= **%z%** (Enchantements: **%enchants%**)"
+    Item-Drop: "**[%world%]** Le Joueur **%player%** a jeté **%amount%x %item%** à X= **%x%**, Y= **%y%**, Z= **%z%** (Enchantements: **%enchants%**)"
     Item-Enchant-Staff: "**[%world%]** A enchanté **%item%** avec **%enchants%** à X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%** (Coût: **%level%** niveaux)"
     Item-Enchant: "**[%world%]** A enchanté **%item%** avec **%enchants%** à X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%** (Coût: **%level%** niveaux)"
     Book-Interaction-Staff: "**[%world%]** A édité un livre (**%page_count%** pages, Titre: **%book_title%**, Auteur: **%author%**)"
@@ -158,6 +161,8 @@ Discord:
     Piglin-Barter: "**[%world%]** Troc avec un Piglin à X= **%x%**, Y= **%y%**, Z= **%z%** (Donné: **%input%** -> Reçu: **%output%**)"
     Respawn-Anchor-Staff: "**[%world%]** A **%action%** une ancre de réapparition à X= **%x%**, Y= **%y%**, Z= **%z%** (Charges: **%charges%**)"
     Respawn-Anchor: "**[%world%]** A **%action%** une ancre de réapparition à X= **%x%**, Y= **%y%**, Z= **%z%** (Charges: **%charges%**)"
+    Horse-Interaction-Staff: "**[%world%]** **[%uuid%]** Staff **%player%** a **%action%** un **%horse_type%** (`%horse_name%`) à X= **%x%**, Y= **%y%**, Z= **%z%** (Propriétaire: **%owner%**, Apprivoisé: **%tamed%**, Selle: **%saddle%**, Armure: **%armor%**)"
+    Horse-Interaction: "**[%world%]** **[%uuid%]** Joueur **%player%** a **%action%** un **%horse_type%** (`%horse_name%`) à X= **%x%**, Y= **%y%**, Z= **%z%** (Propriétaire: **%owner%**, Apprivoisé: **%tamed%**, Selle: **%saddle%**, Armure: **%armor%**)"
     Crafter-Craft-Staff: "**[%world%]** Fabricateur (Crafter) à X= **%x%**, Y= **%y%**, Z= **%z%** a fabriqué **%item%**"
     Crafter-Craft: "**[%world%]** Fabricateur (Crafter) à X= **%x%**, Y= **%y%**, Z= **%z%** a fabriqué **%item%**"
     Sculk-Shrieker-Staff: "**[%world%]** Hurleur Sculk déclenché à X= **%x%**, Y= **%y%**, Z= **%z%** (Niveau: **%level%**)"
@@ -179,5 +184,6 @@ Discord:
     Command-Block: "Commande bloc de commande : **%command%**"
     Manual-Log: "Journal manuel : **%log%**"
     Player-Count: "**Objectif de joueurs en ligne atteint.**"
+    Whitelist: "**%executor%** a exécuté la whitelist **%action%** sur **%target%**"
 
-Messages-Version: 1.8.4
+Messages-Version: 1.8.5

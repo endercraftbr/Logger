@@ -1,4 +1,4 @@
-package me.prism3.logger.utils;
+package me.prism3.logger_core.utils;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -78,7 +78,6 @@ public class PasteBin {
                 response.append(inputLine);
             }
         } catch (final IOException e) {
-            // Read the error stream to capture server's response when there’s an error
             try (final BufferedReader in = new BufferedReader(new InputStreamReader(con.getErrorStream()))) {
                 String inputLine;
                 while ((inputLine = in.readLine()) != null) {
@@ -134,7 +133,6 @@ public class PasteBin {
             return pasteExpire;
         }
 
-        // Check if values are set (i.e., not null or default)
         public boolean hasUserKey() {
             return userKey != null;
         }

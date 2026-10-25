@@ -7,7 +7,7 @@
     <parent>
         <artifactId>logger</artifactId>
         <groupId>me.prism3</groupId>
-        <version>1.8.4</version>
+        <version>1.8.5</version>
     </parent>
 
     <artifactId>logger-spigot</artifactId>
@@ -57,11 +57,6 @@
             <groupId>io.github.cdimascio</groupId>
             <artifactId>dotenv-java</artifactId>
             <version>2.3.1</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.ben-manes.caffeine</groupId>
-            <artifactId>caffeine</artifactId>
-            <version>2.9.3</version>
         </dependency>
         <dependency>
             <groupId>me.clip</groupId>

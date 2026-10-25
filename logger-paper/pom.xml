@@ -6,7 +6,7 @@
     <parent>
         <artifactId>logger</artifactId>
         <groupId>me.prism3</groupId>
-        <version>1.8.4</version>
+        <version>1.8.5</version>
     </parent>
 
     <artifactId>logger-paper</artifactId>
@@ -79,10 +79,6 @@
                                 <relocation>
                                     <pattern>io.github.cdimascio.dotenv</pattern>
                                     <shadedPattern>me.prism3.logger.libs.dotenv</shadedPattern>
-                                </relocation>
-                                <relocation>
-                                    <pattern>com.github.benmanes.caffeine</pattern>
-                                    <shadedPattern>me.prism3.logger.libs.caffeine</shadedPattern>
                                 </relocation>
                             </relocations>
                         </configuration>

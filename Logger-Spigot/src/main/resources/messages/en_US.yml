@@ -40,6 +40,8 @@ File:
     Bucket-Empty: "[%world%] [%uuid%] The Player <%player%> who's located at %x%, %y%, %z%, has emptied %bucket% at X= %bucket_x%, Y= %bucket_y%, Z= %bucket_z%"
     Anvil-Interaction-Staff: "[%world%] [%uuid%] The Staff <%player%> located at %x%, %y%, %z% has %action% the following item: %item_type% | renamed from %old_name% to %new_name% that's located at X= %anvil_x%, Y= %anvil_y%, Z= %anvil_z%"
     Anvil-Interaction: "[%world%] [%uuid%] The Player <%player%> located at %x%, %y%, %z% has %action% the following item: %item_type% | renamed from %old_name% to %new_name% that's located at X= %anvil_x%, Y= %anvil_y%, Z= %anvil_z%"
+    Creative-Item-Staff: "[%world%] [%uuid%] The Staff <%player%> took %amount%x %item% from creative menu at X= %x%, Y= %y%, Z= %z% [NBT: %has_nbt%]"
+    Creative-Item: "[%world%] [%uuid%] The Player <%player%> took %amount%x %item% from creative menu at X= %x%, Y= %y%, Z= %z% [NBT: %has_nbt%]"
     Item-Pickup-Staff: "[%world%] [%uuid%] The Staff <%player%> who's located at %x%, %y%, %z%, has picked %amount% of %item% that had %enchants% enchantment(s)"
     Item-Pickup: "[%world%] [%uuid%] The Player <%player%> who's located at %x%, %y%, %z%, has picked %amount% of %item% that had %enchants% enchantment(s)"
     Item-Drop-Staff: "[%world%] [%uuid%] The Staff <%player%> who's located at %x%, %y%, %z%, has dropped %amount% of %item% that had %enchants% enchantment(s)"
@@ -81,6 +83,8 @@ File:
     Piglin-Barter: "[%world%] [%uuid%] The Player <%player%> has bartered with a Piglin at X= %x%, Y= %y%, Z= %z% giving %input% and receiving %output%"
     Respawn-Anchor-Staff: "[%world%] [%uuid%] The Staff <%player%> has %action% a Respawn Anchor at X= %x%, Y= %y%, Z= %z% (Charges: %charges%)"
     Respawn-Anchor: "[%world%] [%uuid%] The Player <%player%> has %action% a Respawn Anchor at X= %x%, Y= %y%, Z= %z% (Charges: %charges%)"
+    Horse-Interaction-Staff: "[%world%] [%uuid%] The Staff <%player%> has %action% a %horse_type% ('%horse_name%') at X= %x%, Y= %y%, Z= %z% (Owner: %owner%, Tamed: %tamed%, Saddle: %saddle%, Armor: %armor%)"
+    Horse-Interaction: "[%world%] [%uuid%] The Player <%player%> has %action% a %horse_type% ('%horse_name%') at X= %x%, Y= %y%, Z= %z% (Owner: %owner%, Tamed: %tamed%, Saddle: %saddle%, Armor: %armor%)"
     Crafter-Craft-Staff: "[%world%] A Crafter at X= %x%, Y= %y%, Z= %z% has crafted %item%"
     Crafter-Craft: "[%world%] A Crafter at X= %x%, Y= %y%, Z= %z% has crafted %item%"
     Sculk-Shrieker-Staff: "[%world%] [%uuid%] The Staff <%player%> has triggered a Sculk Shrieker at X= %x%, Y= %y%, Z= %z% (Warning Level: %level%)"
@@ -95,6 +99,7 @@ File:
     Command-Block: "This Command '%command%' has been executed via a Command Block"
     Manual-Log: "This Command '%log%' has been executed manually"
     Player-Count: "The Server the total desired online players"
+    Whitelist: "%executor% executed whitelist %action% on %target%"
 
 
 
@@ -132,10 +137,12 @@ Discord:
     Bucket-Empty: "**[%world%]** X= **%x%** `|` Y= **%y%** `|` Z= **%z%** has emptied **%bucket%** at X= **%bucket_x%** `|` Y= **%bucket_y%** `|` Z= **%bucket_z%**"
     Anvil-Interaction-Staff: "**[%world%]** located at **%x%**, **%y%**, **%z%**, has **%action%** the following item: **%item_type%** | renamed from **%old_name%** to **%new_name%** `|` **%anvil_x%** `|` **%anvil_y%** `|` **%anvil_z%**"
     Anvil-Interaction: "**[%world%]** located at **%x%**, **%y%**, **%z%**, has **%action%** the following item: **%item_type%** | renamed from **%old_name%** to **%new_name%** `|` **%anvil_x%** `|` **%anvil_y%** `|` **%anvil_z%**"
-    Item-Pickup-Staff: "**[%world%]** located at **%x%**, **%y%**, **%z%**, has picked up **%amount%** of **%item%** that had **%enchants%** enchantment(s)"
-    Item-Pickup: "**[%world%]** located at **%x%**, **%y%**, **%z%**, has picked up **%amount%** of **%item%** that had **%enchants%** enchantment(s)"
-    Item-Drop-Staff: "**[%world%]** located at **%x%**, **%y%**, **%z%**, has dropped **%amount%** of **%item%** that had **%enchants%** enchantment(s)"
-    Item-Drop: "**[%world%]** located at **%x%**, **%y%**, **%z%**, has dropped **%amount%** of **%item%** that had **%enchants%** enchantment(s)"
+    Creative-Item-Staff: "**[%world%]** Has taken **%amount%x %item%** from creative menu at X= **%x%**, Y= **%y%**, Z= **%z%** [NBT: **%has_nbt%**]"
+    Creative-Item: "**[%world%]** Has taken **%amount%x %item%** from creative menu at X= **%x%**, Y= **%y%**, Z= **%z%** [NBT: **%has_nbt%**]"
+    Item-Pickup-Staff: "**[%world%]** The Staff **%player%** located at **%x%**, **%y%**, **%z%**, has picked up **%amount%** of **%item%** that had **%enchants%** enchantment(s)"
+    Item-Pickup: "**[%world%]** The Player **%player%** located at **%x%**, **%y%**, **%z%**, has picked up **%amount%** of **%item%** that had **%enchants%** enchantment(s)"
+    Item-Drop-Staff: "**[%world%]** The Staff **%player%** located at **%x%**, **%y%**, **%z%**, has dropped **%amount%** of **%item%** that had **%enchants%** enchantment(s)"
+    Item-Drop: "**[%world%]** The Player **%player%** located at **%x%**, **%y%**, **%z%**, has dropped **%amount%** of **%item%** that had **%enchants%** enchantment(s)"
     Item-Enchanting-Staff: "**[%world%]** Has used an Enchantment table that's located at X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%** to Apply **%enchants%** enchantment(s) which on the item **%item%** which cost **%level%** xp Level"
     Item-Enchanting: "**[%world%]** Has used an Enchantment table that's located at X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%** to Apply **%enchants%** enchantment(s) which on the item **%item%** which cost **%level%** xp Level"
     Book-Interaction-Staff: "**[%world%]** located at **%x%** **%y%** **%z%** has edited a book that consists of **%page_count%** page(s), with the following first page snippet **%first_page_snippet%**. The book's title is **%book_title%** and it's signed by **%author%**"
@@ -175,6 +182,8 @@ Discord:
     Piglin-Barter: "**[%world%]** **[%uuid%]** has bartered with a Piglin at X= **%x%**, Y= **%y%**, Z= **%z%** giving **%input%** and receiving **%output%**"
     Respawn-Anchor-Staff: "**[%world%]** **[%uuid%]** has **%action%** a Respawn Anchor at X= **%x%**, Y= **%y%**, Z= **%z%** (Charges: **%charges%**)"
     Respawn-Anchor: "**[%world%]** **[%uuid%]** has **%action%** a Respawn Anchor at X= **%x%**, Y= **%y%**, Z= **%z%** (Charges: **%charges%**)"
+    Horse-Interaction-Staff: "**[%world%]** **[%uuid%]** Staff **%player%** has **%action%** a **%horse_type%** (`%horse_name%`) at X= **%x%**, Y= **%y%**, Z= **%z%** (Owner: **%owner%**, Tamed: **%tamed%**, Saddle: **%saddle%**, Armor: **%armor%**)"
+    Horse-Interaction: "**[%world%]** **[%uuid%]** Player **%player%** has **%action%** a **%horse_type%** (`%horse_name%`) at X= **%x%**, Y= **%y%**, Z= **%z%** (Owner: **%owner%**, Tamed: **%tamed%**, Saddle: **%saddle%**, Armor: **%armor%**)"
     Crafter-Craft-Staff: "**[%world%]** A Crafter at X= **%x%**, Y= **%y%**, Z= **%z%** has crafted **%item%**"
     Crafter-Craft: "**[%world%]** A Crafter at X= **%x%**, Y= **%y%**, Z= **%z%** has crafted **%item%**"
     Sculk-Shrieker-Staff: "**[%world%]** **[%uuid%]** has triggered a Sculk Shrieker at X= **%x%**, Y= **%y%**, Z= **%z%** (Warning Level: **%level%**)"
@@ -189,5 +198,6 @@ Discord:
     Command-Block: "A command has been sent via the Command Block: **%command%**"
     Manual-Log: "The following log has been registered manually: **%log%**"
     Player-Count: "**The Server the total desired online players**"
+    Whitelist: "**%executor%** executed whitelist **%action%** on **%target%**"
 
-Messages-Version: 1.8.4
+Messages-Version: 1.8.5

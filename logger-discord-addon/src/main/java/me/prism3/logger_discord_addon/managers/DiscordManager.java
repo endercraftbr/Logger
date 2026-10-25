@@ -24,7 +24,9 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import me.prism3.logger_discord_addon.utils.Log;
 
 public class DiscordManager extends ListenerAdapter implements me.prism3.logger_core.discord.DiscordManager {
 
@@ -37,7 +39,11 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
     private final Map<String, TextChannel> channelMap = new ConcurrentHashMap<>();
     private final Map<String, String> webhookMap = new ConcurrentHashMap<>();
     private final Map<String, String> titleMap = new ConcurrentHashMap<>();
+    private String defaultWebhookUrl = null;
+    private TextChannel defaultChannel = null;
     private ScheduledExecutorService activityScheduler;
+    private ExecutorService webhookExecutor;
+    private static final Pattern RETRY_AFTER_PATTERN = Pattern.compile("\"retry_after\"\\s*:\\s*([0-9.]+)");
 
     private String messageType = "normal";
     private String embedTitle = "Server Notification";
@@ -69,7 +75,7 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         boolean enabled = getBoolean(discordSection, "Enabled", false);
         if (!enabled) {
             this.isEnabled = false;
-            System.out.println("[LoggerDiscordAddon] Discord integration is disabled in discord.yml. Addon is idle.");
+            Log.info("Discord integration is disabled in discord.yml. Addon is idle.");
             return;
         }
 
@@ -94,7 +100,7 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
             String botToken = getString(discordSection, "Bot-Token", "");
             if (botToken == null || botToken.trim().isEmpty() || botToken.equals("your-bot-token-here") || botToken.equals("BOT_KEY")) {
                 this.isEnabled = false;
-                System.out.println("[LoggerDiscordAddon] Discord is enabled in discord.yml, but Bot-Token is missing or set to placeholder. Addon is idle until a valid Bot-Token is configured.");
+                Log.info("Discord is enabled in discord.yml, but Bot-Token is missing or set to placeholder. Addon is idle until a valid Bot-Token is configured.");
                 return;
             }
 
@@ -116,18 +122,18 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
                 this.cacheChannels(discordSection);
                 this.startActivityCycling(activities);
                 this.isEnabled = true;
-                System.out.println("[LoggerDiscordAddon] JDA Bot successfully connected and " + this.channelMap.size() + " channel routes cached!");
+                Log.info("JDA Bot successfully connected and " + this.channelMap.size() + " channel routes cached!");
             } catch (Exception e) {
-                System.err.println("[LoggerDiscordAddon] Failed to initialize JDA: " + e.getMessage());
+                Log.severe("Failed to initialize JDA: " + e.getMessage());
                 this.isEnabled = false;
             }
         } else {
             this.initWebhooks(discordSection);
-            this.isEnabled = !this.webhookMap.isEmpty();
+            this.isEnabled = !this.webhookMap.isEmpty() || this.defaultWebhookUrl != null;
             if (this.isEnabled) {
-                System.out.println("[LoggerDiscordAddon] Discord Webhook mode active with " + this.webhookMap.size() + " route endpoints.");
+                Log.info("Discord Webhook mode active with " + this.webhookMap.size() + " route endpoints" + (this.defaultWebhookUrl != null ? " (fallback enabled)" : "") + ".");
             } else {
-                System.out.println("[LoggerDiscordAddon] Discord is enabled in webhook mode, but no valid webhooks are configured.");
+                Log.info("Discord is enabled in webhook mode, but no valid webhooks are configured.");
             }
         }
     }
@@ -138,7 +144,7 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
             Yaml yaml = new Yaml();
             this.configData = yaml.load(in);
         } catch (Exception e) {
-            System.err.println("[LoggerDiscordAddon] Failed to load config " + this.configFile.getName() + ": " + e.getMessage());
+            Log.severe("Failed to load config " + this.configFile.getName() + ": " + e.getMessage());
         }
     }
 
@@ -153,8 +159,34 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         if (this.jda == null || discordSection == null) return;
         this.channelMap.clear();
         this.titleMap.clear();
+        this.defaultChannel = null;
+
+        if (discordSection.containsKey("Channel-ID")) {
+            String topId = String.valueOf(discordSection.get("Channel-ID")).trim();
+            if (isValidChannelId(topId)) {
+                try {
+                    this.defaultChannel = this.jda.getTextChannelById(topId);
+                } catch (Exception ignored) {}
+            }
+        }
+        Map<String, Object> defaultSec = getSection(discordSection, "Default");
+        if (defaultSec != null && defaultSec.containsKey("Channel-ID")) {
+            String defId = String.valueOf(defaultSec.get("Channel-ID")).trim();
+            if (isValidChannelId(defId)) {
+                try {
+                    this.defaultChannel = this.jda.getTextChannelById(defId);
+                } catch (Exception ignored) {}
+            }
+        }
 
         collectChannelsRecursively(discordSection, "");
+
+        if (this.defaultChannel == null && !this.channelMap.isEmpty()) {
+            Set<TextChannel> uniqueChannels = new HashSet<>(this.channelMap.values());
+            if (uniqueChannels.size() == 1) {
+                this.defaultChannel = uniqueChannels.iterator().next();
+            }
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -182,10 +214,10 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
                             if (tc != null) {
                                 registerChannel(fullKey, key, tc);
                             } else {
-                                System.err.println("[LoggerDiscordAddon] Channel ID " + channelIdStr + " for '" + fullKey + "' was not found by the bot (check bot permissions and channel existence).");
+                                Log.warning("Channel ID " + channelIdStr + " for '" + fullKey + "' was not found by the bot (check bot permissions and channel existence).");
                             }
                         } catch (Exception e) {
-                            System.err.println("[LoggerDiscordAddon] Invalid Channel ID " + channelIdStr + " for '" + fullKey + "': " + e.getMessage());
+                            Log.warning("Invalid Channel ID " + channelIdStr + " for '" + fullKey + "': " + e.getMessage());
                         }
                     }
                 }
@@ -209,8 +241,30 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         if (discordSection == null) return;
         this.webhookMap.clear();
         this.titleMap.clear();
+        this.defaultWebhookUrl = null;
+
+        if (discordSection.containsKey("Webhook")) {
+            String topUrl = String.valueOf(discordSection.get("Webhook")).trim();
+            if (isValidWebhookUrl(topUrl)) {
+                this.defaultWebhookUrl = topUrl;
+            }
+        }
+        Map<String, Object> defaultSec = getSection(discordSection, "Default");
+        if (defaultSec != null && defaultSec.containsKey("Webhook")) {
+            String defUrl = String.valueOf(defaultSec.get("Webhook")).trim();
+            if (isValidWebhookUrl(defUrl)) {
+                this.defaultWebhookUrl = defUrl;
+            }
+        }
 
         collectWebhooksRecursively(discordSection, "");
+
+        if (this.defaultWebhookUrl == null && !this.webhookMap.isEmpty()) {
+            Set<String> uniqueUrls = new HashSet<>(this.webhookMap.values());
+            if (uniqueUrls.size() == 1) {
+                this.defaultWebhookUrl = uniqueUrls.iterator().next();
+            }
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -248,7 +302,10 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         if (trimmed.isEmpty() || trimmed.contains("XXXX") || trimmed.contains("YOUR_WEBHOOK")) {
             return false;
         }
-        return trimmed.startsWith("https://discord.com/api/webhooks/") || trimmed.startsWith("https://canary.discord.com/api/webhooks/");
+        return trimmed.startsWith("https://discord.com/api/webhooks/")
+                || trimmed.startsWith("https://discordapp.com/api/webhooks/")
+                || trimmed.startsWith("https://canary.discord.com/api/webhooks/")
+                || trimmed.startsWith("https://ptb.discord.com/api/webhooks/");
     }
 
     public static String normalizeKey(String key) {
@@ -309,6 +366,11 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         List<String> list = new ArrayList<>();
         if (norm == null || norm.isEmpty()) return list;
 
+        if (norm.contains("whitelist")) {
+            list.add("whitelist");
+            list.add("serverwhitelist");
+            list.add("serversidewhitelist");
+        }
         if (norm.contains("commandblock")) {
             list.add("commandblock");
             list.add("servercommandblock");
@@ -445,6 +507,17 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
             list.add("playercommandwhitelisted");
             list.add("playercommand");
         }
+        if (norm.contains("rcon")) {
+            list.add("rcon");
+            list.add("serverrcon");
+            list.add("rconcommand");
+            list.add("serverrconcommand");
+        }
+        if (norm.contains("reload")) {
+            list.add("reload");
+            list.add("serverreload");
+            list.add("reloadconsole");
+        }
 
         return list;
     }
@@ -537,10 +610,7 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         String cleanMessage = stripMinecraftColors(message);
 
         if (this.isBotMode) {
-            TextChannel channel = resolveChannel(type);
-            if (channel == null && logType != null && !logType.equalsIgnoreCase(type) && !"STAFF".equalsIgnoreCase(type)) {
-                channel = resolveChannel(logType);
-            }
+            TextChannel channel = resolveChannelForEvent(type, logType);
             if (channel == null) {
                 // Channel is not configured or left as default placeholder. Do not send!
                 return;
@@ -581,10 +651,7 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
                 }
             }
         } else {
-            String webhookUrl = resolveWebhook(type);
-            if (webhookUrl == null && logType != null && !logType.equalsIgnoreCase(type) && !"STAFF".equalsIgnoreCase(type)) {
-                webhookUrl = resolveWebhook(logType);
-            }
+            String webhookUrl = resolveWebhookForEvent(type, logType);
             if (webhookUrl == null) {
                 // Webhook is not configured or left as placeholder. Do not send!
                 return;
@@ -597,6 +664,62 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
                 sendWebhookAsync(webhookUrl, payloadJson);
             }
         }
+    }
+
+    private TextChannel resolveChannelForEvent(String type, String logType) {
+        // 1. If a specific Minecraft event exists and is not STAFF, check its specific channel first
+        String specific = (type != null && !"STAFF".equalsIgnoreCase(type)) ? type : logType;
+        if (specific != null && !"STAFF".equalsIgnoreCase(specific)) {
+            TextChannel tc = resolveChannel(specific);
+            if (tc != null) return tc;
+        }
+
+        // 2. If one of type/logType is STAFF, check staff channel
+        if ("STAFF".equalsIgnoreCase(type) || "STAFF".equalsIgnoreCase(logType)) {
+            TextChannel tc = resolveChannel("STAFF");
+            if (tc != null) return tc;
+        }
+
+        // 3. Check remaining identifiers
+        if (type != null) {
+            TextChannel tc = resolveChannel(type);
+            if (tc != null) return tc;
+        }
+        if (logType != null) {
+            TextChannel tc = resolveChannel(logType);
+            if (tc != null) return tc;
+        }
+
+        // 4. Fallback to default channel
+        return this.defaultChannel;
+    }
+
+    private String resolveWebhookForEvent(String type, String logType) {
+        // 1. If a specific Minecraft event exists and is not STAFF, check its specific webhook first
+        String specific = (type != null && !"STAFF".equalsIgnoreCase(type)) ? type : logType;
+        if (specific != null && !"STAFF".equalsIgnoreCase(specific)) {
+            String url = resolveWebhook(specific);
+            if (url != null) return url;
+        }
+
+        // 2. If one of type/logType is STAFF, check staff webhook
+        if ("STAFF".equalsIgnoreCase(type) || "STAFF".equalsIgnoreCase(logType)) {
+            String url = resolveWebhook("STAFF");
+            if (url != null) return url;
+        }
+
+        // 3. Check remaining identifiers
+        if (type != null) {
+            String url = resolveWebhook(type);
+            if (url != null) return url;
+        }
+        if (logType != null) {
+            String url = resolveWebhook(logType);
+            if (url != null) return url;
+        }
+
+        // 4. Fallback to default webhook
+        return this.defaultWebhookUrl;
     }
 
     private TextChannel resolveChannel(String type) {
@@ -653,6 +776,7 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
 
         String norm = normalizeKey(target);
         if ("staff".equals(norm)) return "Staff Notification";
+        if (norm.contains("whitelist")) return "Server Whitelist";
         if (norm.contains("commandblock")) return "Command Block";
         if (norm.contains("playerchat") || "chat".equals(norm)) return "Player Chat";
         if (norm.contains("playercommand") || "command".equals(norm)) return "Player Command";
@@ -668,6 +792,7 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         if (norm.contains("tnt")) return "Primed TNT";
         if (norm.contains("anvil")) return "Anvil Interaction";
         if (norm.contains("chest") || norm.contains("container")) return "Chest Interaction";
+        if (norm.contains("horse") || norm.contains("vehicle")) return "Player Horse Interaction";
         if (norm.contains("sign")) return "Sign Interaction";
         if (norm.contains("craft")) return "Crafting";
         if (norm.contains("enchant")) return "Enchanting";
@@ -759,45 +884,136 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         return input.substring(0, Math.max(0, maxLen - 3)) + "...";
     }
 
+    private synchronized void initExecutor() {
+        if (this.webhookExecutor == null || this.webhookExecutor.isShutdown()) {
+            this.webhookExecutor = new ThreadPoolExecutor(
+                    1, 1,
+                    0L, TimeUnit.MILLISECONDS,
+                    new LinkedBlockingQueue<>(5000),
+                    r -> {
+                        Thread t = new Thread(r, "Logger-Discord-Webhook");
+                        t.setDaemon(true);
+                        return t;
+                    },
+                    new ThreadPoolExecutor.DiscardOldestPolicy()
+            );
+        }
+    }
+
     private void sendWebhookSync(String webhookUrl, String jsonPayload) {
-        try {
-            URL url = new URL(webhookUrl);
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            conn.setRequestMethod("POST");
-            conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-            conn.setRequestProperty("User-Agent", "LoggerDiscordAddon/1.8.4");
-            conn.setConnectTimeout(4000);
-            conn.setReadTimeout(4000);
-            conn.setDoOutput(true);
+        int maxRetries = 3;
+        for (int attempt = 0; attempt <= maxRetries; attempt++) {
+            HttpURLConnection conn = null;
+            try {
+                URL url = new URL(webhookUrl);
+                conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("POST");
+                conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                conn.setRequestProperty("User-Agent", "LoggerDiscordAddon/1.8.5");
+                conn.setConnectTimeout(4000);
+                conn.setReadTimeout(4000);
+                conn.setDoOutput(true);
 
-            byte[] bytes = jsonPayload.getBytes(StandardCharsets.UTF_8);
-            conn.setFixedLengthStreamingMode(bytes.length);
+                byte[] bytes = jsonPayload.getBytes(StandardCharsets.UTF_8);
+                conn.setFixedLengthStreamingMode(bytes.length);
 
-            try (OutputStream os = conn.getOutputStream()) {
-                os.write(bytes);
-                os.flush();
-            }
+                try (OutputStream os = conn.getOutputStream()) {
+                    os.write(bytes);
+                    os.flush();
+                }
 
-            int responseCode = conn.getResponseCode();
-            if (responseCode >= 400) {
-                try (InputStream err = conn.getErrorStream()) {
-                    if (err != null) {
-                        byte[] buf = new byte[256];
-                        int read = err.read(buf);
-                        if (read > 0) {
-                            String errResp = new String(buf, 0, read, StandardCharsets.UTF_8);
-                            System.err.println("[LoggerDiscordAddon] Webhook returned HTTP " + responseCode + ": " + errResp);
+                int responseCode = conn.getResponseCode();
+
+                if (responseCode == 429) {
+                    long waitMillis = 1000L;
+                    String headerRetry = conn.getHeaderField("Retry-After");
+                    if (headerRetry != null && !headerRetry.trim().isEmpty()) {
+                        try {
+                            double secs = Double.parseDouble(headerRetry.trim());
+                            waitMillis = (long) (secs * 1000.0) + 50L;
+                        } catch (NumberFormatException ignored) {}
+                    }
+
+                    try (InputStream err = conn.getErrorStream()) {
+                        if (err != null) {
+                            byte[] buf = new byte[512];
+                            int read = err.read(buf);
+                            if (read > 0) {
+                                String errResp = new String(buf, 0, read, StandardCharsets.UTF_8);
+                                Matcher m = RETRY_AFTER_PATTERN.matcher(errResp);
+                                if (m.find()) {
+                                    try {
+                                        double secs = Double.parseDouble(m.group(1));
+                                        waitMillis = Math.max(waitMillis, (long) (secs * 1000.0) + 50L);
+                                    } catch (NumberFormatException ignored) {}
+                                }
+                            }
                         }
                     }
+
+                    if (attempt < maxRetries) {
+                        try {
+                            Thread.sleep(Math.min(Math.max(waitMillis, 200L), 15000L));
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                            return;
+                        }
+                        continue;
+                    } else {
+                        Log.warning("Discord webhook rate limit exceeded after " + maxRetries + " retries. Dropping message.");
+                        return;
+                    }
+                }
+
+                if (responseCode >= 400) {
+                    try (InputStream err = conn.getErrorStream()) {
+                        if (err != null) {
+                            byte[] buf = new byte[256];
+                            int read = err.read(buf);
+                            if (read > 0) {
+                                String errResp = new String(buf, 0, read, StandardCharsets.UTF_8);
+                                Log.warning("Webhook returned HTTP " + responseCode + ": " + errResp);
+                            }
+                        }
+                    }
+                    return;
+                }
+
+                // Proactively respect rate limit resets for following requests
+                String remaining = conn.getHeaderField("X-RateLimit-Remaining");
+                if ("0".equals(remaining)) {
+                    String resetAfter = conn.getHeaderField("X-RateLimit-Reset-After");
+                    if (resetAfter != null) {
+                        try {
+                            double secs = Double.parseDouble(resetAfter.trim());
+                            long sleepMs = (long) (secs * 1000.0) + 25L;
+                            if (sleepMs > 0 && sleepMs <= 5000L) {
+                                Thread.sleep(sleepMs);
+                            }
+                        } catch (Exception ignored) {}
+                    }
+                }
+
+                return;
+            } catch (Exception e) {
+                if (attempt == maxRetries) {
+                    Log.warning("Failed to deliver webhook: " + e.getMessage());
+                }
+            } finally {
+                if (conn != null) {
+                    try {
+                        conn.disconnect();
+                    } catch (Exception ignored) {}
                 }
             }
-        } catch (Exception e) {
-            System.err.println("[LoggerDiscordAddon] Failed to deliver webhook: " + e.getMessage());
         }
     }
 
     private void sendWebhookAsync(String webhookUrl, String content) {
-        CompletableFuture.runAsync(() -> sendWebhookSync(webhookUrl, content));
+        initExecutor();
+        try {
+            this.webhookExecutor.submit(() -> sendWebhookSync(webhookUrl, content));
+        } catch (RejectedExecutionException ignored) {}
     }
 
     public boolean isConfigEnabled() {
@@ -813,13 +1029,24 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         if (this.isBotMode) {
             return this.jda != null && this.jda.getStatus() == JDA.Status.CONNECTED;
         }
-        return !this.webhookMap.isEmpty();
+        return !this.webhookMap.isEmpty() || this.defaultWebhookUrl != null;
     }
 
     @Override
     public void shutdown() {
         if (this.activityScheduler != null) {
             this.activityScheduler.shutdownNow();
+        }
+        if (this.webhookExecutor != null) {
+            this.webhookExecutor.shutdown();
+            try {
+                if (!this.webhookExecutor.awaitTermination(2, TimeUnit.SECONDS)) {
+                    this.webhookExecutor.shutdownNow();
+                }
+            } catch (InterruptedException e) {
+                this.webhookExecutor.shutdownNow();
+            }
+            this.webhookExecutor = null;
         }
         if (this.jda != null) {
             try {
@@ -835,11 +1062,13 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         this.channelMap.clear();
         this.webhookMap.clear();
         this.titleMap.clear();
+        this.defaultWebhookUrl = null;
+        this.defaultChannel = null;
         this.isEnabled = false;
     }
 
     public void reload() {
-        System.out.println("[LoggerDiscordAddon] Reloading Discord configuration...");
+        Log.info("Reloading Discord configuration...");
         shutdown();
         this.activityScheduler = Executors.newScheduledThreadPool(1);
         init();

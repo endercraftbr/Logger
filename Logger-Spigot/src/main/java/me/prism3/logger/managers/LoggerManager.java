@@ -7,8 +7,6 @@ import me.prism3.logger.database.DatabaseServerLogger;
 import me.prism3.logger.utils.enums.LogType;
 
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
-
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -75,7 +73,8 @@ public class LoggerManager {
         if (discordManager != null && discordManager.isEnabled()) {
             if (player == null || !PermissionManager.isExemptDiscord(player)) {
                 String discordMsg = plugin.getMessageManager().getMessage(logType, isStaff, placeholders, 'D', player);
-                final String eventType = isStaff ? "STAFF" : logType.name();
+                final String eventType = logType.name();
+                final String staffContext = isStaff ? "STAFF" : logType.name();
                 discordExecutor.submit(() -> {
                     try {
                         me.prism3.logger_core.objects.LogPlayer corePlayer = null;
@@ -83,7 +82,7 @@ public class LoggerManager {
                             corePlayer = new me.prism3.logger_core.objects.LogPlayer(player.getName(), player.getUniqueId(),
                                     plugin.getData().getServerName());
                         }
-                        discordManager.sendMessage(eventType, discordMsg, corePlayer, logType.name());
+                        discordManager.sendMessage(eventType, discordMsg, corePlayer, staffContext);
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -117,6 +116,15 @@ public class LoggerManager {
             }
         } catch (InterruptedException e) {
             discordExecutor.shutdownNow();
+        }
+
+        // Flush any remaining file log tasks before terminating worker
+        java.util.List<LogTask> remaining = new java.util.ArrayList<>();
+        queue.drainTo(remaining);
+        for (LogTask task : remaining) {
+            try {
+                plugin.getFileLogger().log(task.logType, task.message);
+            } catch (Exception ignored) {}
         }
 
         // Shutdown file worker

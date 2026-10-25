@@ -27,6 +27,7 @@ public enum DiscordChannels {
     PLAYER_BUCKET_EMPTY("Discord.Bucket-Empty.Channel-ID"),
     PLAYER_PRIME_TNT("Discord.Primed-TNT.Channel-ID"),
     PLAYER_ANVIL_INTERACTION("Discord.Anvil.Channel-ID"),
+    PLAYER_CREATIVE_ITEM("Discord.Creative-Item.Channel-ID"),
     PLAYER_ITEM_PICKUP("Discord.Item-Pickup.Channel-ID"),
     PLAYER_ITEM_DROP("Discord.Item-Drop.Channel-ID"),
     PLAYER_ITEM_ENCHANTING("Discord.Enchanting.Channel-ID"),
@@ -58,7 +59,8 @@ public enum DiscordChannels {
     SERVER_RCON_COMMAND("Discord.Server-Side.RCON.Channel-ID"),
     SERVER_COMMAND_BLOCK("Discord.Server-Side.Command-Block.Channel-ID"),
     SERVER_PLAYER_COUNT("Discord.Server-Side.Player-Count.Channel-ID"),
-    SERVER_MANUAL_LOG("Discord.Custom.Manual.Channel-ID");
+    SERVER_MANUAL_LOG("Discord.Custom.Manual.Channel-ID"),
+    SERVER_WHITELIST("Discord.Server-Side.Whitelist.Channel-ID");
 
     private final String key;
 

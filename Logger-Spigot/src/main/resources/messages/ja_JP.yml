@@ -71,6 +71,8 @@ File:
     Piglin-Barter: "[%world%] プレイヤー <%player%> が X= %x%, Y= %y%, Z= %z% でピグリンと物々交換しました (渡し: %input% -> 受け取り: %output%)"
     Respawn-Anchor-Staff: "[%world%] スタッフ <%player%> が X= %x%, Y= %y%, Z= %z% でリスポーンアンカーを %action% しました (チャージ: %charges%)"
     Respawn-Anchor: "[%world%] プレイヤー <%player%> が X= %x%, Y= %y%, Z= %z% でリスポーンアンカーを %action% しました (チャージ: %charges%)"
+    Horse-Interaction-Staff: "[%world%] [%uuid%] スタッフ <%player%> が X= %x%, Y= %y%, Z= %z% で %horse_type% ('%horse_name%') を %action% しました (所有者: %owner%, 飼い慣らし: %tamed%, 鞍: %saddle%, 馬鎧: %armor%)"
+    Horse-Interaction: "[%world%] [%uuid%] プレイヤー <%player%> が X= %x%, Y= %y%, Z= %z% で %horse_type% ('%horse_name%') を %action% しました (所有者: %owner%, 飼い慣らし: %tamed%, 鞍: %saddle%, 馬鎧: %armor%)"
     Crafter-Craft-Staff: "[%world%] X= %x%, Y= %y%, Z= %z% のクラフターが %item% を製造しました"
     Crafter-Craft: "[%world%] X= %x%, Y= %y%, Z= %z% のクラフターが %item% を製造しました"
     Sculk-Shrieker-Staff: "[%world%] スタッフ <%player%> が X= %x%, Y= %y%, Z= %z% でスカルクシュリーカーを作動させました (警告レベル: %level%)"
@@ -92,6 +94,7 @@ File:
     Command-Block: "コマンドブロックによってコマンドが実行されました: %command%"
     Manual-Log: "手動ログが記録されました: %log%"
     Player-Count: "オンラインプレイヤー数が目標数に達しました。"
+    Whitelist: "%executor% が %target% に対してホワイトリスト %action% を実行しました"
 
 Discord:
   Player:
@@ -125,10 +128,10 @@ Discord:
     Bucket-Empty: "**[%world%]** バケツ流し: **%bucket%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
     Anvil-Interaction-Staff: "**[%world%]** アイテム名変更: **%renamed%**"
     Anvil-Interaction: "**[%world%]** アイテム名変更: **%renamed%**"
-    Item-Pickup-Staff: "**[%world%]** 拾得: **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
-    Item-Pickup: "**[%world%]** 拾得: **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
-    Item-Drop-Staff: "**[%world%]** ドロップ: **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**, 付与: **%enchants%**)"
-    Item-Drop: "**[%world%]** ドロップ: **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**, 付与: **%enchants%**)"
+    Item-Pickup-Staff: "**[%world%]** スタッフ **%player%** 拾得: **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
+    Item-Pickup: "**[%world%]** プレイヤー **%player%** 拾得: **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
+    Item-Drop-Staff: "**[%world%]** スタッフ **%player%** ドロップ: **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**, 付与: **%enchants%**)"
+    Item-Drop: "**[%world%]** プレイヤー **%player%** ドロップ: **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**, 付与: **%enchants%**)"
     Item-Enchant-Staff: "**[%world%]** エンチャント: **%item%** に **%enchants%** (X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%**, コスト: **%level%** レベル)"
     Item-Enchant: "**[%world%]** エンチャント: **%item%** に **%enchants%** (X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%**, コスト: **%level%** レベル)"
     Book-Interaction-Staff: "**[%world%]** 本の編集 (**%page_count%** ページ, タイトル: **%book_title%**, 著者: **%author%**)"
@@ -158,6 +161,8 @@ Discord:
     Piglin-Barter: "**[%world%]** ピグリン交換 (X= **%x%**, Y= **%y%**, Z= **%z%**) (渡し: **%input%** -> 受け取り: **%output%**)"
     Respawn-Anchor-Staff: "**[%world%]** リスポーンアンカー **%action%** (X= **%x%**, Y= **%y%**, Z= **%z%**, チャージ: **%charges%**)"
     Respawn-Anchor: "**[%world%]** リスポーンアンカー **%action%** (X= **%x%**, Y= **%y%**, Z= **%z%**, チャージ: **%charges%**)"
+    Horse-Interaction-Staff: "**[%world%]** **[%uuid%]** スタッフ **%player%** が X= **%x%**, Y= **%y%**, Z= **%z%** で **%horse_type%** (`%horse_name%`) を **%action%** しました (所有者: **%owner%**, 飼い慣らし: **%tamed%**, 鞍: **%saddle%**, 馬鎧: **%armor%**)"
+    Horse-Interaction: "**[%world%]** **[%uuid%]** プレイヤー **%player%** が X= **%x%**, Y= **%y%**, Z= **%z%** で **%horse_type%** (`%horse_name%`) を **%action%** しました (所有者: **%owner%**, 飼い慣らし: **%tamed%**, 鞍: **%saddle%**, 馬鎧: **%armor%**)"
     Crafter-Craft-Staff: "**[%world%]** クラフター製造 (X= **%x%**, Y= **%y%**, Z= **%z%**): **%item%**"
     Crafter-Craft: "**[%world%]** クラフター製造 (X= **%x%**, Y= **%y%**, Z= **%z%**): **%item%**"
     Sculk-Shrieker-Staff: "**[%world%]** スカルクシュリーカー作動 (X= **%x%**, Y= **%y%**, Z= **%z%**, 警告レベル: **%level%**)"
@@ -179,5 +184,6 @@ Discord:
     Command-Block: "コマンドブロック: **%command%**"
     Manual-Log: "手動ログ: **%log%**"
     Player-Count: "**目標オンラインプレイヤー数達成。**"
+    Whitelist: "**%executor%** が **%target%** に対してホワイトリスト **%action%** を実行しました"
 
-Messages-Version: 1.8.4
+Messages-Version: 1.8.5

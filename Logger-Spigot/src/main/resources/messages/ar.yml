@@ -71,6 +71,8 @@ File:
     Piglin-Barter: "[%world%] اللاعب <%player%> قايض مع بيجلين عند X= %x%, Y= %y%, Z= %z% (أعطى: %input% -> استلم: %output%)"
     Respawn-Anchor-Staff: "[%world%] الإدارة <%player%> قام بـ %action% مرساة الإحياء عند X= %x%, Y= %y%, Z= %z% (الشحنات: %charges%)"
     Respawn-Anchor: "[%world%] اللاعب <%player%> قام بـ %action% مرساة الإحياء عند X= %x%, Y= %y%, Z= %z% (الشحنات: %charges%)"
+    Horse-Interaction-Staff: "[%world%] [%uuid%] قام المشرف <%player%> بـ %action% %horse_type% ('%horse_name%') في X= %x%, Y= %y%, Z= %z% (المالك: %owner%, مروض: %tamed%, سرج: %saddle%, درع: %armor%)"
+    Horse-Interaction: "[%world%] [%uuid%] قام اللاعب <%player%> بـ %action% %horse_type% ('%horse_name%') في X= %x%, Y= %y%, Z= %z% (المالك: %owner%, مروض: %tamed%, سرج: %saddle%, درع: %armor%)"
     Crafter-Craft-Staff: "[%world%] آلة الصنع (Crafter) عند X= %x%, Y= %y%, Z= %z% صنعت %item%"
     Crafter-Craft: "[%world%] آلة الصنع (Crafter) عند X= %x%, Y= %y%, Z= %z% صنعت %item%"
     Sculk-Shrieker-Staff: "[%world%] الإدارة <%player%> قام بتفعيل صراخ السكولك عند X= %x%, Y= %y%, Z= %z% (مستوى التحذير: %level%)"
@@ -92,6 +94,7 @@ File:
     Command-Block: "تم تنفيذ أمر عبر كوماند بلوك: %command%"
     Manual-Log: "سجل يدوي مسجل: %log%"
     Player-Count: "وصل عدد اللاعبين المتصلين إلى الهدف المحدد."
+    Whitelist: "قام %executor% بتنفيذ أمر القائمة البيضاء %action% على %target%"
 
 Discord:
   Player:
@@ -125,10 +128,10 @@ Discord:
     Bucket-Empty: "**[%world%]** أفرغ **%bucket%** عند X= **%x%**, Y= **%y%**, Z= **%z%**"
     Anvil-Interaction-Staff: "**[%world%]** أعاد تسمية عنصر إلى **%renamed%**"
     Anvil-Interaction: "**[%world%]** أعاد تسمية عنصر إلى **%renamed%**"
-    Item-Pickup-Staff: "**[%world%]** التقط **%amount%x من %item%** عند X= **%x%**, Y= **%y%**, Z= **%z%**"
-    Item-Pickup: "**[%world%]** التقط **%amount%x من %item%** عند X= **%x%**, Y= **%y%**, Z= **%z%**"
-    Item-Drop-Staff: "**[%world%]** رمى **%amount%x من %item%** عند X= **%x%**, Y= **%y%**, Z= **%z%** (التطويرات: **%enchants%**)"
-    Item-Drop: "**[%world%]** رمى **%amount%x من %item%** عند X= **%x%**, Y= **%y%**, Z= **%z%** (التطويرات: **%enchants%**)"
+    Item-Pickup-Staff: "**[%world%]** الإدارة **%player%** التقط **%amount%x من %item%** عند X= **%x%**, Y= **%y%**, Z= **%z%**"
+    Item-Pickup: "**[%world%]** اللاعب **%player%** التقط **%amount%x من %item%** عند X= **%x%**, Y= **%y%**, Z= **%z%**"
+    Item-Drop-Staff: "**[%world%]** الإدارة **%player%** رمى **%amount%x من %item%** عند X= **%x%**, Y= **%y%**, Z= **%z%** (التطويرات: **%enchants%**)"
+    Item-Drop: "**[%world%]** اللاعب **%player%** رمى **%amount%x من %item%** عند X= **%x%**, Y= **%y%**, Z= **%z%** (التطويرات: **%enchants%**)"
     Item-Enchant-Staff: "**[%world%]** طور **%item%** بـ **%enchants%** عند X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%** (التكلفة: **%level%** لفل)"
     Item-Enchant: "**[%world%]** طور **%item%** بـ **%enchants%** عند X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%** (التكلفة: **%level%** لفل)"
     Book-Interaction-Staff: "**[%world%]** عدّل كتاباً (**%page_count%** صفحة، العنوان: **%book_title%**، الكاتب: **%author%**)"
@@ -158,6 +161,8 @@ Discord:
     Piglin-Barter: "**[%world%]** مقايضة مع بيجلين عند X= **%x%**, Y= **%y%**, Z= **%z%** (أعطى: **%input%** -> استلم: **%output%**)"
     Respawn-Anchor-Staff: "**[%world%]** قام بـ **%action%** مرساة الإحياء عند X= **%x%**, Y= **%y%**, Z= **%z%** (الشحنات: **%charges%**)"
     Respawn-Anchor: "**[%world%]** قام بـ **%action%** مرساة الإحياء عند X= **%x%**, Y= **%y%**, Z= **%z%** (الشحنات: **%charges%**)"
+    Horse-Interaction-Staff: "**[%world%]** **[%uuid%]** المشرف **%player%** قام بـ **%action%** **%horse_type%** (`%horse_name%`) في X= **%x%**, Y= **%y%**, Z= **%z%** (المالك: **%owner%**, مروض: **%tamed%**, سرج: **%saddle%**, درع: **%armor%**)"
+    Horse-Interaction: "**[%world%]** **[%uuid%]** اللاعب **%player%** قام بـ **%action%** **%horse_type%** (`%horse_name%`) في X= **%x%**, Y= **%y%**, Z= **%z%** (المالك: **%owner%**, مروض: **%tamed%**, سرج: **%saddle%**, درع: **%armor%**)"
     Crafter-Craft-Staff: "**[%world%]** آلة الصنع (Crafter) عند X= **%x%**, Y= **%y%**, Z= **%z%** صنعت **%item%**"
     Crafter-Craft: "**[%world%]** آلة الصنع (Crafter) عند X= **%x%**, Y= **%y%**, Z= **%z%** صنعت **%item%**"
     Sculk-Shrieker-Staff: "**[%world%]** تفعيل صراخ السكولك عند X= **%x%**, Y= **%y%**, Z= **%z%** (مستوى التحذير: **%level%**)"
@@ -179,5 +184,6 @@ Discord:
     Command-Block: "أمر كوماند بلوك: **%command%**"
     Manual-Log: "سجل يدوي: **%log%**"
     Player-Count: "**تم الوصول إلى هدف عدد اللاعبين.**"
+    Whitelist: "قام **%executor%** بتنفيذ أمر القائمة البيضاء **%action%** على **%target%**"
 
-Messages-Version: 1.8.4
+Messages-Version: 1.8.5

@@ -56,7 +56,7 @@ public class LoggerBungee extends Plugin implements LoggerPlatform {
         getProxy().getScheduler().schedule(this, () -> {
             if (this.databaseManager != null) {
                 String sName = this.configManager != null ? this.configManager.getServerName() : "BungeeCord";
-                String ver = getDescription() != null ? getDescription().getVersion() : "1.8.4";
+                String ver = getDescription() != null ? getDescription().getVersion() : "1.8.5";
                 boolean hasDiscord = this.discordManager != null && this.discordManager.isEnabled();
                 this.databaseManager.updateServerStatus(sName, ver, hasDiscord);
             }
@@ -72,12 +72,22 @@ public class LoggerBungee extends Plugin implements LoggerPlatform {
                     new java.util.HashMap<>());
         }
 
+        // Cancel scheduled tasks
+        getProxy().getScheduler().cancel(this);
+
+        // Unregister listeners & restore hooks cleanly
+        if (this.eventManager != null) {
+            this.eventManager.cleanup();
+        }
+        getProxy().getPluginManager().unregisterListeners(this);
+        getProxy().getPluginManager().unregisterCommands(this);
+
         if (this.discordManager != null) {
             this.discordManager.shutdown();
         }
         if (this.databaseManager != null) {
             String sName = this.configManager != null ? this.configManager.getServerName() : "BungeeCord";
-            String ver = getDescription() != null ? getDescription().getVersion() : "1.8.4";
+            String ver = getDescription() != null ? getDescription().getVersion() : "1.8.5";
             this.databaseManager.markServerOffline(sName, ver);
             this.databaseManager.shutdown();
         }
@@ -133,6 +143,14 @@ public class LoggerBungee extends Plugin implements LoggerPlatform {
         this.configManager.reload();
         this.messageManager.reload();
 
+        if (this.fileManager != null) {
+            this.fileManager.reload();
+        }
+
+        if (this.eventManager != null) {
+            this.eventManager.reload();
+        }
+
         if (this.discordManager != null) {
             this.discordManager.reload();
         }
@@ -157,7 +175,7 @@ public class LoggerBungee extends Plugin implements LoggerPlatform {
         this.discordManager = discordManager;
         if (this.databaseManager != null) {
             String serverName = this.configManager != null ? this.configManager.getServerName() : "BungeeCord";
-            String version = getDescription() != null ? getDescription().getVersion() : "1.8.4";
+            String version = getDescription() != null ? getDescription().getVersion() : "1.8.5";
             boolean isDiscordActive = discordManager != null && discordManager.isEnabled();
             this.databaseManager.updateServerStatus(serverName, version, isDiscordActive);
         }

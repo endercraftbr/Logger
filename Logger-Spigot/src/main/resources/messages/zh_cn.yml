@@ -71,6 +71,8 @@ File:
     Piglin-Barter: "[%world%] 玩家 <%player%> 在 X= %x%, Y= %y%, Z= %z% 与猪灵以物易物 (给予: %input% -> 获得: %output%)"
     Respawn-Anchor-Staff: "[%world%] 管理员 <%player%> 在 X= %x%, Y= %y%, Z= %z% %action% 重生锚 (充能: %charges%)"
     Respawn-Anchor: "[%world%] 玩家 <%player%> 在 X= %x%, Y= %y%, Z= %z% %action% 重生锚 (充能: %charges%)"
+    Horse-Interaction-Staff: "[%world%] [%uuid%] 管理员 <%player%> 在 X= %x%, Y= %y%, Z= %z% 对 %horse_type% ('%horse_name%') 执行了 %action% (主人: %owner%, 已驯服: %tamed%, 鞍: %saddle%, 盔甲: %armor%)"
+    Horse-Interaction: "[%world%] [%uuid%] 玩家 <%player%> 在 X= %x%, Y= %y%, Z= %z% 对 %horse_type% ('%horse_name%') 执行了 %action% (主人: %owner%, 已驯服: %tamed%, 鞍: %saddle%, 盔甲: %armor%)"
     Crafter-Craft-Staff: "[%world%] 位于 X= %x%, Y= %y%, Z= %z% 的合成器制作了 %item%"
     Crafter-Craft: "[%world%] 位于 X= %x%, Y= %y%, Z= %z% 的合成器制作了 %item%"
     Sculk-Shrieker-Staff: "[%world%] 管理员 <%player%> 在 X= %x%, Y= %y%, Z= %z% 触发了幽匿潜声体 (警告等级: %level%)"
@@ -92,6 +94,7 @@ File:
     Command-Block: "命令方块执行了命令: %command%"
     Manual-Log: "手动记录的日志: %log%"
     Player-Count: "在线玩家数已达到设定目标。"
+    Whitelist: "%executor% 对 %target% 执行了白名单 %action%"
 
 Discord:
   Player:
@@ -125,10 +128,10 @@ Discord:
     Bucket-Empty: "**[%world%]** 倒出了 **%bucket%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
     Anvil-Interaction-Staff: "**[%world%]** 将物品重命名为 **%renamed%**"
     Anvil-Interaction: "**[%world%]** 将物品重命名为 **%renamed%**"
-    Item-Pickup-Staff: "**[%world%]** 捡起了 **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
-    Item-Pickup: "**[%world%]** 捡起了 **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
-    Item-Drop-Staff: "**[%world%]** 丢弃了 **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**, 附魔: **%enchants%**)"
-    Item-Drop: "**[%world%]** 丢弃了 **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**, 附魔: **%enchants%**)"
+    Item-Pickup-Staff: "**[%world%]** 管理员 **%player%** 捡起了 **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
+    Item-Pickup: "**[%world%]** 玩家 **%player%** 捡起了 **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**)"
+    Item-Drop-Staff: "**[%world%]** 管理员 **%player%** 丢弃了 **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**, 附魔: **%enchants%**)"
+    Item-Drop: "**[%world%]** 玩家 **%player%** 丢弃了 **%amount%x %item%** (X= **%x%**, Y= **%y%**, Z= **%z%**, 附魔: **%enchants%**)"
     Item-Enchant-Staff: "**[%world%]** 为 **%item%** 附魔了 **%enchants%** (X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%**, 消耗: **%level%** 级)"
     Item-Enchant: "**[%world%]** 为 **%item%** 附魔了 **%enchants%** (X= **%enchanting_table_x%**, Y= **%enchanting_table_y%**, Z= **%enchanting_table_z%**, 消耗: **%level%** 级)"
     Book-Interaction-Staff: "**[%world%]** 编辑了书本 (共 **%page_count%** 页, 标题: **%book_title%**, 作者: **%author%**)"
@@ -158,6 +161,8 @@ Discord:
     Piglin-Barter: "**[%world%]** 与猪灵以物易物 (X= **%x%**, Y= **%y%**, Z= **%z%** (给予: **%input%** -> 获得: **%output%**)"
     Respawn-Anchor-Staff: "**[%world%]** 在 X= **%x%**, Y= **%y%**, Z= **%z%** **%action%** 重生锚 (充能: **%charges%**)"
     Respawn-Anchor: "**[%world%]** 在 X= **%x%**, Y= **%y%**, Z= **%z%** **%action%** 重生锚 (充能: **%charges%**)"
+    Horse-Interaction-Staff: "**[%world%]** **[%uuid%]** 管理员 **%player%** 在 X= **%x%**, Y= **%y%**, Z= **%z%** 对 **%horse_type%** (`%horse_name%`) 执行了 **%action%** (主人: **%owner%**, 已驯服: **%tamed%**, 鞍: **%saddle%**, 盔甲: **%armor%**)"
+    Horse-Interaction: "**[%world%]** **[%uuid%]** 玩家 **%player%** 在 X= **%x%**, Y= **%y%**, Z= **%z%** 对 **%horse_type%** (`%horse_name%`) 执行了 **%action%** (主人: **%owner%**, 已驯服: **%tamed%**, 鞍: **%saddle%**, 盔甲: **%armor%**)"
     Crafter-Craft-Staff: "**[%world%]** 位于 X= **%x%**, Y= **%y%**, Z= **%z%** 的合成器制作了 **%item%**"
     Crafter-Craft: "**[%world%]** 位于 X= **%x%**, Y= **%y%**, Z= **%z%** 的合成器制作了 **%item%**"
     Sculk-Shrieker-Staff: "**[%world%]** 触发幽匿潜声体 (X= **%x%**, Y= **%y%**, Z= **%z%**, 警告等级: **%level%**)"
@@ -179,5 +184,6 @@ Discord:
     Command-Block: "命令方块: **%command%**"
     Manual-Log: "手动日志: **%log%**"
     Player-Count: "**在线玩家数已达成目标。**"
+    Whitelist: "**%executor%** 对 **%target%** 执行了白名单 **%action%**"
 
-Messages-Version: 1.8.4
+Messages-Version: 1.8.5

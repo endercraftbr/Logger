@@ -33,6 +33,8 @@ public enum LogType {
     PLAYER_PRIME_TNT("Player Prime TNT", "Log-Player.Prime-TNT", "Player.Prime-TNT", "Discord.Primed-TNT"),
     PLAYER_ANVIL_INTERACTION("Player Anvil Interaction", "Log-Player.Anvil-Interaction", "Player.Anvil-Interaction",
             "Discord.Anvil"),
+    PLAYER_CREATIVE_ITEM("Player Creative Item", "Log-Player.Creative-Item", "Player.Creative-Item",
+            "Discord.Creative-Item"),
     PLAYER_ITEM_PICKUP("Player Item Pickup", "Log-Player.Item-Pickup", "Player.Item-Pickup", "Discord.Item-Pickup"),
     PLAYER_ITEM_DROP("Player Item Drop", "Log-Player.Item-Drop", "Player.Item-Drop", "Discord.Item-Drop"),
     PLAYER_ITEM_ENCHANTING("Player Item Enchant", "Log-Player.Item-Enchant", "Player.Item-Enchant",
@@ -66,6 +68,8 @@ public enum LogType {
             "Discord.Piglin-Barter"),
     PLAYER_RESPAWN_ANCHOR("Player Respawn Anchor", "Log-Player.Respawn-Anchor", "Player.Respawn-Anchor",
             "Discord.Respawn-Anchor"),
+    PLAYER_HORSE_INTERACTION("Player Horse Interaction", "Log-Player.Horse-Interaction", "Player.Horse-Interaction",
+            "Discord.Horse-Interaction"),
     PLAYER_CRAFTER_CRAFT("Player Crafter Craft", "Log-Player.Crafter-Craft", "Player.Crafter-Craft",
             "Discord.Crafter-Craft"),
     PLAYER_SCULK_SHRIEKER("Player Sculk Shrieker", "Log-Player.Sculk-Shrieker", "Player.Sculk-Shrieker",
@@ -83,7 +87,8 @@ public enum LogType {
             "Discord.Server-Side.Command-Block"),
     SERVER_PLAYER_COUNT("Server Player Count", "Log-Server.Player-Count", "Server.Player-Count",
             "Discord.Server-Side.Player-Count"),
-    SERVER_MANUAL_LOG("Server Manual Log", "Log-Server.Manual-Log", "Server.Manual-Log", "Discord.Custom.Manual");
+    SERVER_MANUAL_LOG("Server Manual Log", "Log-Server.Manual-Log", "Server.Manual-Log", "Discord.Custom.Manual"),
+    SERVER_WHITELIST("Server Whitelist", "Log-Server.Whitelist", "Server.Whitelist", "Discord.Server-Side.Whitelist");
 
     private final String folderName;
     private final String configPath;
@@ -116,7 +121,7 @@ public enum LogType {
     }
 
     public String getMessagePath(final boolean isStaff) {
-        return isStaff ? messagePath + "-Staff" : messagePath; // Append "-Staff" dynamically
+        return (isStaff && isPlayerSide()) ? messagePath + "-Staff" : messagePath; // Append "-Staff" dynamically for player events
     }
 
     /**

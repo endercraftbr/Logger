@@ -49,6 +49,8 @@ public class DatabaseLoggerFactory {
                 return new JoinLogger(plugin);
             case PLAYER_ITEM_ENCHANTING:
                 return new ItemEnchantLogger(plugin);
+            case PLAYER_CREATIVE_ITEM:
+                return new CreativeItemLogger(plugin);
             case SERVER_CONSOLE_COMMAND:
                 return new ConsoleCommandLogger(plugin);
             case PLAYER_BLOCK_PLACE:
@@ -123,12 +125,16 @@ public class DatabaseLoggerFactory {
                 return new PiglinBarterLogger(plugin);
             case PLAYER_RESPAWN_ANCHOR:
                 return new RespawnAnchorLogger(plugin);
+            case PLAYER_HORSE_INTERACTION:
+                return new HorseInteractionLogger(plugin);
             case PLAYER_CRAFTER_CRAFT:
                 return new CrafterCraftLogger(plugin);
             case PLAYER_SCULK_SHRIEKER:
                 return new SculkShriekerLogger(plugin);
             case SERVER_MANUAL_LOG:
                 return new ManualLogLogger(plugin);
+            case SERVER_WHITELIST:
+                return new WhitelistLogger(plugin);
 
             default:
                 throw new IllegalArgumentException("Unknown LogType: " + logType);

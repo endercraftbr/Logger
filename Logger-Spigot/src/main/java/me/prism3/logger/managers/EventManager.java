@@ -46,6 +46,8 @@ public final class EventManager {
         if (data.isEnabled(LogType.PLAYER_ANVIL_INTERACTION))
             register(new AnvilInteractionListener(plugin), plugin);
         if (data.isEnabled(LogType.PLAYER_ITEM_PICKUP))
+        if (data.isEnabled(LogType.PLAYER_CREATIVE_ITEM))
+            register(new CreativeItemListener(plugin), plugin);
             register(new ItemPickupListener(plugin), plugin);
         if (data.isEnabled(LogType.PLAYER_ITEM_DROP))
             register(new ItemDropListener(plugin), plugin);
@@ -67,6 +69,8 @@ public final class EventManager {
             register(new EntityDeathListener(plugin), plugin);
         if (data.isEnabled(LogType.PLAYER_LEVER_INTERACTION))
             register(new LeverInteractionListener(plugin), plugin);
+        if (data.isEnabled(LogType.PLAYER_HORSE_INTERACTION))
+            register(new HorseInteractionListener(plugin), plugin);
         if (data.isEnabled(LogType.PLAYER_PLAYER_SPAWN_EGG))
             register(new SpawnEggListener(plugin), plugin);
         if (data.isEnabled(LogType.PLAYER_PORTAL_CREATION))
@@ -118,6 +122,9 @@ public final class EventManager {
 
         if (data.isEnabled(LogType.SERVER_CONSOLE_COMMAND))
             register(new ConsoleCommandListener(plugin), plugin);
+
+        if (data.isEnabled(LogType.SERVER_WHITELIST))
+            register(new WhitelistListener(plugin), plugin);
 
         if (data.isEnabled(LogType.SERVER_RAM))
             SchedulerAdapter.runTimer(plugin, new RAMListener(plugin), 100L, plugin.getData().getCheckerIntervalRAM());
